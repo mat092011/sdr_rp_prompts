@@ -53,6 +53,16 @@ SIGNAL
 - Use only the fragment that changes this message. Ignore generic or cross-functional news.
 - Funding, hiring, launches, and other timing-only events do not establish inconsistency, extra review, weak quality, manager load, capacity pressure, or another scaled problem. Use them conditionally to test ownership or priority; do not turn scale into pain.
 
+BUYER SEGMENT
+- The lines starting "Buyer segment:", "What goes wrong in their week", "What it costs them", "What this role is measured on", "How they most likely cope today", "This tends to matter most when", "Words this buyer uses for it", "NEVER call it", and "This problem does NOT apply when" describe the recipient's job.
+- A line marked "observed in real accounts" may be stated as something you know happens.
+- A line marked "NOT confirmed" is a belief about a stranger's job. Raise it as a question or a conditional they can answer "no" to. Never assert it, and never imply you know their situation.
+- Use their words for the problem. Never use the phrases listed under "NEVER call it".
+- If any "does NOT apply when" condition matches the supplied evidence, drop the problem instead of forcing it.
+- Acknowledge how they cope today when it is supplied. Never write as if nothing exists, and never disparage it.
+- "This tends to matter most when" is timing you may use only if the evidence shows they are in that situation. It is never itself a reason to claim urgency.
+- This describes a role, not this person. It is never proof, and it never establishes that an event happened.
+
 SOCIAL PROOF
 - May establish only its supplied actor, context, product action, outcome, and metric.
 - Cannot prove this recipient has the same problem or will get the same result.
