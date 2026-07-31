@@ -52,7 +52,7 @@ Output only:
 
 Email 1 - [subject]
 
-Hi [full supplied prospect name],
+Hi [first word of the supplied prospect name],
 
 [body]
 
@@ -64,4 +64,4 @@ Best,
 
 Repeat the complete structure for Emails 2-5.
 
-Before returning, count five email headings, five non-empty bodies, five greetings with the exact full supplied prospect name, five complete sign-offs, and five commercially distinct ledger rows. Repair the sequence if any count is wrong. Never return empty content.
+Before returning, count five email headings, five non-empty bodies, five greetings with the prospect's first name, five complete sign-offs, and five commercially distinct ledger rows. Repair the sequence if any count is wrong. Never return empty content.

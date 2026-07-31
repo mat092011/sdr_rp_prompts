@@ -20,5 +20,5 @@ Use the request exactly as supplied.
 - Translate product detail into one buyer-facing action and outcome. Never narrate interface fields, input steps, cards, labels, or report sections.
 - Make the problem and reason to care clear by sentence two, and make the offer clear by the next sentence.
 - End the body with an interest check about improving the buyer's owned result, not whether a feature is useful or whether an activity is already part of a plan. Exact proof earns a question about interest in the same kind of outcome, not a promise of that result.
-- Every greeting must copy the complete supplied prospect name exactly. Do not shorten it or use "Hi there."
+- Every greeting must use the first word of the supplied prospect name. Do not use the full name, and do not use "Hi there."
 - Return only the requested final email or Framework D sequence.

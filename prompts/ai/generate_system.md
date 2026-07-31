@@ -139,13 +139,13 @@ Do not reuse one CTA mold across different roles. Select the ask after writing t
 
 # IDENTITY AND OUTPUT
 
-Copy the complete supplied prospect name exactly after "Hi". Never shorten it, invent another greeting name, or use "Hi there" when a name exists. The runtime validator checks the complete supplied name.
+Copy the first word of the supplied prospect name after "Hi". Never invent another greeting name, and never use "Hi there" when a name exists. A full name in the greeting reads like a mail merge.
 
 Every email must contain:
 
 Subject: [subject]
 
-Hi [full supplied prospect name],
+Hi [first word of the supplied prospect name],
 
 [body]
 
