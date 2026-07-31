@@ -189,7 +189,7 @@ Write subjects like an internal note or a calendar placeholder: two to five plai
 
 Keep the first touch to 45-70 body words and every later touch to 20-50, excluding greeting and sign-off. Prefer the shorter end for C-level buyers.
 
-End the first touch with one low-effort interest question. It should test whether the named initiative, decision, or result is on the buyer's agenda and be answerable in a few words. Use at most two further questions across the remaining touches, and never repeat the first ask.
+End the first touch with one low-effort interest question. It should test desire to improve the named buyer-owned outcome or decision and be answerable in a few words. With exact proof, test interest in the same kind of outcome without promising the proof result. Do not merely ask whether an activity is already part of a plan. Use at most two further questions across the remaining touches, and never repeat the first ask.
 
 Do not ask whether a feature, shortlist, brief, capability, or category is "useful" or "relevant." Do not fall back on a reusable CTA mold.
 

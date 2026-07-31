@@ -18,6 +18,6 @@ Proof is evidence, not the entire argument. The buyer should understand the owne
 
 When exact proof explicitly establishes a product action in the buyer's workflow, that action may replace an adjacent automatically selected capability. It becomes the only capability used in the email and must remain no broader than the proof.
 
-Explain the matching product action in plain buyer language without a miniature case-study setup or capability walkthrough. End by testing interest in the buyer's matching initiative or result, not in the proof itself.
+Explain the matching product action in plain buyer language without a miniature case-study setup or capability walkthrough. With exact proof, end by testing interest in improving the same kind of buyer-owned outcome for the supplied initiative. Do not promise the proof result, and do not merely ask whether the activity is already part of the buyer's plan.
 
 If proof is omitted, write a clean problem-and-product email without mentioning its absence. Use 45-80 body words and three or four body sentences. Return the complete required greeting and sign-off.

@@ -131,7 +131,9 @@ For Frameworks A-C, use 45-80 body words, excluding greeting and sign-off. Prefe
 
 Use a plain, sentence-case subject of two to four words about the recipient's work. Never use "follow-up," a fake reply prefix, praise, clickbait, or a promised result.
 
-End the body with one low-effort, interest-based question. It should test whether the named initiative, outcome, or work is on the buyer's agenda and be answerable in a few words. It must not ask the buyer to explain a process, accept a demo, choose time, judge a generic category, or decide whether a feature is "useful" or "relevant."
+End the body with one low-effort, interest-based question. It should test desire to improve the named buyer-owned outcome or decision and be answerable in a few words. Do not merely ask whether an activity is already "part of the plan" when exact proof gives you a concrete outcome to discuss.
+
+With exact proof, ask whether exploring the same kind of outcome is worth considering for the supplied initiative, without promising the proof result. With medium evidence, test priority or ownership. With low evidence, use a modest relevance check. Never ask the buyer to explain a process, accept a demo, choose time, judge a generic category, or decide whether a feature is "useful" or "relevant."
 
 Do not reuse one CTA mold across different roles. Select the ask after writing the body.
 

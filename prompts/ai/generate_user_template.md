@@ -19,6 +19,6 @@ Use the request exactly as supplied.
 - A timing-only signal does not prove inconsistency, weak quality, manager review load, or capacity pressure. Keep any consequence conditional or use the CTA to test whether the work is part of the initiative.
 - Translate product detail into one buyer-facing action and outcome. Never narrate interface fields, input steps, cards, labels, or report sections.
 - Make the problem and reason to care clear by sentence two, and make the offer clear by the next sentence.
-- End the body with an interest check about the buyer's initiative or owned result, not a question about whether a feature is useful or relevant.
+- End the body with an interest check about improving the buyer's owned result, not whether a feature is useful or whether an activity is already part of a plan. Exact proof earns a question about interest in the same kind of outcome, not a promise of that result.
 - Every greeting must copy the complete supplied prospect name exactly. Do not shorten it or use "Hi there."
 - Return only the requested final email or Framework D sequence.
