@@ -12,6 +12,8 @@ Name one concrete problem or work moment the recipient owns. A direct signal may
 
 When the signal is timing-only, do not invent a scaled problem from hiring, funding, launch, or growth. Frame the work as a conditional fit or ownership question unless the consequence is supplied elsewhere.
 
+Before choosing the capability, inspect exact proof. If it explicitly says the product was used for an action in the same buyer-owned workflow, use that proof action as the email's sole capability even when an automatically selected capability is adjacent. Include the exact proof once and preserve its actor, action, outcome, and metric.
+
 Use no more than one sentence for the immediate consequence. Keep it proportional to the evidence and at the recipient's seniority: personal friction for an IC, review or coaching load for a manager, operating capacity or risk for an executive.
 
 Describe one reviewed product action that addresses the same problem. Compress the mechanism into buyer language; never enumerate inputs, steps, metadata, or outputs.
