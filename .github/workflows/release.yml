@@ -40,12 +40,9 @@ jobs:
           while git rev-parse "v${DATE}-${N}" >/dev/null 2>&1; do N=$((N + 1)); done
           echo "tag=v${DATE}-${N}" >> "$GITHUB_OUTPUT"
 
-      # Stamp the version into the artifact so /health can report exactly what is running.
-      - name: Build stamped artifact
-        env:
-          PROMPTS_VERSION: ${{ steps.tag.outputs.tag }}
-        run: bun install --frozen-lockfile && bun run build
-
+      # No build here on purpose: the gate already proved generated/prompts.json matches its
+      # sources, and the version stamp is applied by deploy-prompts.yml at deploy time (a build
+      # here would not be committed, so the tag would still carry version "dev").
       - name: Tag
         run: |
           git config user.name "github-actions[bot]"

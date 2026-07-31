@@ -51,6 +51,17 @@ jobs:
       - name: Re-run the gate on the tagged tree
         run: bun install --frozen-lockfile && bun scripts/build.ts --check && bun test test/
 
+      # Stamp the version at deploy time, not release time: the committed artifact says "dev"
+      # because nothing commits back to the tagged tree. The gateway asserts promptsVersion == tag
+      # after the swap, so an unstamped artifact would always look like a rejection.
+      # --check above already proved the prompt content matches its sources; this only sets version.
+      - name: Stamp artifact with the release tag
+        env:
+          PROMPTS_VERSION: ${{ inputs.tag }}
+        run: |
+          bun run build
+          node -e "const v=require('./generated/prompts.json').version; if(v!==process.env.PROMPTS_VERSION){console.error('stamp failed:',v);process.exit(1)} console.log('stamped',v)"
+
       # PROMPTS_SSH_KEY is a dedicated key whose authorized_keys entry pins
       # command="/usr/local/bin/deploy-prompts". It cannot run arbitrary commands on the server
       # and cannot read ~/.pg-prod.env. Do not reuse sdr_rp's SSH_PRIVATE_KEY here.
