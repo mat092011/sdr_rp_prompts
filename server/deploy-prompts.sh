@@ -39,6 +39,34 @@ if [ -L "$ROOT/current" ]; then PREVIOUS=$(readlink "$ROOT/current"); fi
 
 reload() { pm2 sendSignal SIGHUP "$PM2_APP" >/dev/null; }
 
+# ── PRE-FLIGHT: compatibility with the gateway actually running here ──────────
+# Prompts and code deploy on separate cadences, so an artifact can be validated in CI against a
+# newer contract than this environment runs. Without this check the swap happens, the gateway
+# rejects the artifact on load, and the deploy auto-reverts — safe, but it fails after the fact
+# and looks like the deploy did nothing. Compare fingerprints first and refuse to touch anything.
+LIVE_CONTRACT=$(curl -fsS "http://localhost:$PORT/health" \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin).get("promptContractHash",""))' 2>/dev/null || echo "")
+ARTIFACT_CONTRACT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("contractHash",""))' "$RELEASE/prompts.json" 2>/dev/null || echo "")
+
+if [ -z "$LIVE_CONTRACT" ] || [ -z "$ARTIFACT_CONTRACT" ]; then
+  # One side predates the fingerprint — an older gateway, or a tag built before build.ts carried
+  # the hash. Warn rather than block, otherwise whichever repo ships this change second would be
+  # unable to deploy at all. The loader still validates on swap and reverts on failure, so this
+  # degrades exactly to the previous behaviour.
+  echo "warning: no contract fingerprint (gateway='${LIVE_CONTRACT:-none}' artifact='${ARTIFACT_CONTRACT:-none}'); skipping pre-flight" >&2
+elif [ "$LIVE_CONTRACT" != "$ARTIFACT_CONTRACT" ]; then
+  echo "REFUSED: contract mismatch — nothing was changed." >&2
+  echo "  gateway  ($ENVIRONMENT): $LIVE_CONTRACT" >&2
+  echo "  artifact ($TAG):         ${ARTIFACT_CONTRACT:-<none>}" >&2
+  echo "  The app release running here was built from a different prompt contract." >&2
+  echo "  Deploy the app first, or deploy a prompt tag built against the running contract." >&2
+  rm -rf "$RELEASE"
+  echo "$(date -uIseconds) REFUSED $ENVIRONMENT $TAG (contract $ARTIFACT_CONTRACT != $LIVE_CONTRACT)" >> "$ROOT/deploy.log"
+  exit 1
+else
+  echo "pre-flight ok: contract $LIVE_CONTRACT matches"
+fi
+
 # ln -sfn + mv -T is the atomic pair: a reader either sees the old target or the new one, never
 # a missing symlink.
 ln -sfn "releases/$TAG" "$ROOT/current.tmp"

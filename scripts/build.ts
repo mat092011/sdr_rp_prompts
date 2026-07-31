@@ -27,6 +27,8 @@ export interface PromptMeta {
 export interface PromptBundle {
   version: string;
   contractVersion: number;
+  /** Fingerprint of the gateway contract this artifact was validated against. */
+  contractHash: string;
   generatedAt: string;
   train: Record<string, string>;
   ai: Record<string, string>;
@@ -89,11 +91,15 @@ const aiCount = readDir('ai', ai, meta);
 
 const contract = JSON.parse(readFileSync(resolve(ROOT, 'contract', 'contract.json'), 'utf8')) as {
   contractVersion: number;
+  contractHash: string;
 };
 
 const bundle: PromptBundle = {
   version: process.env.PROMPTS_VERSION ?? 'dev',
   contractVersion: contract.contractVersion,
+  // Travels to the server so the deploy can refuse an artifact validated against a contract the
+  // target gateway does not actually run — before the symlink is touched.
+  contractHash: contract.contractHash,
   // Stable under --check: a differing timestamp must not be reported as staleness.
   generatedAt: new Date().toISOString(),
   train,
@@ -108,7 +114,7 @@ function serialise(b: PromptBundle): string {
 /** Compare everything except the fields that legitimately move on every build. */
 function isStale(committed: string, fresh: PromptBundle): boolean {
   const parsed = JSON.parse(committed) as PromptBundle;
-  const strip = (b: PromptBundle) => JSON.stringify({ train: b.train, ai: b.ai, meta: b.meta, contractVersion: b.contractVersion });
+  const strip = (b: PromptBundle) => JSON.stringify({ train: b.train, ai: b.ai, meta: b.meta, contractVersion: b.contractVersion, contractHash: b.contractHash });
   return strip(parsed) !== strip(fresh);
 }
 
