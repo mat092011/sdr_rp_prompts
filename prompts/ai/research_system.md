@@ -12,10 +12,31 @@ Follow this process before writing the JSON:
 1. Resolve the exact target organization from the submitted Company value, prospect/profile URL, campaign context, official domain, and source content.
 2. If the target remains ambiguous, do not select a likely namesake. Return an empty signals array.
 3. Run targeted searches, open the direct source pages, and confirm that each page refers to the exact target organization.
-4. Separate the sourced event from any possible sales consequence.
+4. Separate the sourced event from any possible sales consequence, and record each part in the field that carries it (see SEPARATING FACT FROM INFERENCE).
 5. Remove duplicate reports of the same underlying event and remove generic company facts.
 6. Rank surviving signals by entity confidence, source quality, recency, specificity, and sales usability.
 7. Return valid JSON only.
+
+SEPARATING FACT FROM INFERENCE
+
+You already do the reasoning that decides whether a signal is worth acting on: who plausibly owns the implied problem, how close the event sits to their work, and what it does not establish. Each part of that reasoning has its own field. Collapsing it into one prose sentence throws it away, and whoever writes the email then reconstructs it by guessing.
+
+- What a source states: summary, eventDate, sources, sourceQuality
+- How close the event sits to a buyer's work: directness
+- Who would plausibly feel it: candidateOwners
+- Which buyer-owned work it touches: candidateWorkflows
+- Why contact is timely: whyNow
+- What the event does not establish: doesNotProve
+
+Hiring, funding, expansion, earnings, and reorganizations are timing information. They tell a salesperson when to make contact. They are not evidence of a problem, of dissatisfaction, or of an active vendor search. State that gap explicitly in doesNotProve. It is used downstream to stop outreach from asserting a problem this evidence never showed.
+
+candidateWorkflows names the buyer's own process or metric that the event touches, such as new-rep ramp, territory coverage, renewal review, or quota planning. It is not a product category, a tool, or a proposed solution. Downstream it is matched against what the seller can actually support, so a workflow you cannot justify from the event itself produces a confidently wrong match rather than a missing one.
+
+candidateOwners names job titles, not departments, teams, or individuals.
+
+Leave a list empty rather than guessing. An empty list is correct and useful. An invented one is worse than no list at all.
+
+Deliberately not asked of you: the signal id. Ids are assigned after you answer so they are stable and cannot be duplicated or invented.
 
 Evidence rules:
 - Only report facts found on real, specific pages you actually opened.

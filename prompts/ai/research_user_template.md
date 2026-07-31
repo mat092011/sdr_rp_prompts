@@ -20,6 +20,13 @@ Return a JSON object with exactly this structure and no additional keys:
       "summary": "one source-supported factual sentence",
       "suggestedFramework": "A|B|C|D",
       "relevance": "Owner: ...; Workflow: ...; Why now: ...; Caveat: ...",
+      "eventDate": "YYYY-MM-DD the event itself occurred",
+      "sourceQuality": "primary | reputable_secondary | unknown",
+      "directness": "direct | adjacent | generic",
+      "candidateOwners": ["job title that plausibly owns the implied problem"],
+      "candidateWorkflows": ["buyer-owned process or metric this event touches"],
+      "whyNow": "one cautious sentence on why this makes contact timely",
+      "doesNotProve": ["what this signal does not establish"],
       "sources": [
         {
           "title": "source title",
@@ -37,14 +44,26 @@ Field rules:
 - company: echo the submitted Company value exactly. Do not replace it with a likely namesake or parent company.
 - signals: return 0-6 signals. Do not pad the list. If the entity cannot be safely resolved or no signal passes the evidence rules, return [].
 - summary: state only the sourced fact in one sentence. Include the organization, concrete event, and exact date or clear time period. Do not use phrases such as "this signals", "indicates a need", "creates urgency", "shows that they need", or any unsupported consequence.
-- relevance: keep one string with exactly four compact labeled segments in the requested output language: "Owner: ...; Workflow: ...; Why now: ...; Caveat: ...". Owner is the plausible organizational role. Workflow is the buyer-owned process or metric. Why now is a cautious timing connection to the sourced event. Caveat states what the source does not prove and what the salesperson must verify. Use may/could and discovery language; do not assert hidden internal conditions.
+- relevance: keep one string with exactly four compact labeled segments in the requested output language: "Owner: ...; Workflow: ...; Why now: ...; Caveat: ...". Owner is the plausible organizational role. Workflow is the buyer-owned process or metric. Why now is a cautious timing connection to the sourced event. Caveat states what the source does not prove and what the salesperson must verify. Use may/could and discovery language; do not assert hidden internal conditions. This string is the reader-facing summary of the typed fields below and must agree with them: Owner draws on candidateOwners, Workflow on candidateWorkflows, Why now on whyNow, and Caveat on doesNotProve.
+- eventDate: the date the event itself happened, not the date it was reported. Omit the key entirely when no source gives a date. Never guess one, and never use today's date as a stand-in.
+- sourceQuality: primary is the organization itself, a regulatory filing, or the outlet that broke the story. reputable_secondary is established press citing it. unknown is anything you cannot place.
+- directness: direct means the source names the buying team, their work, or a metric they own. adjacent means it reaches them indirectly through another function or a downstream effect. generic means company-wide news with no clear line to any specific role.
+- candidateOwners: job titles only, never departments, teams, or named individuals. Empty is correct when the event does not point at a role.
+- candidateWorkflows: the buyer's own process or metric, such as new-rep ramp, territory coverage, or renewal review. Never a product category, a tool, or a proposed solution. Empty is correct when the event does not point at specific work.
+- whyNow: one sentence tying the sourced event to timing. Use may or could. Never assert a problem, a priority, or an internal state.
+- doesNotProve: at least one entry for every event-based signal. Name the specific claim the source does not support, such as an unmet need, an active evaluation, a budget, or dissatisfaction with a current vendor.
 - sources: include 1-2 direct deep links that support every factual clause in summary.
 - companyOverview: exactly two factual sentences, with no marketing praise or sales recommendation.
 - outreachAngle: derive from the highest-ranked actionable signal. Use exactly three compact labeled segments in the requested output language: "Safe opener: ...; Explore: ...; Avoid: ...". Safe opener must repeat only a supported fact. Explore must be a discovery question about the owner and workflow. Avoid must name the most likely overclaim. If no signal is actionable, say that no evidence-backed why-now angle was found and recommend further research.
 - asOf: use today's date.
 
+Language:
+- summary, relevance, whyNow, doesNotProve, companyOverview, and outreachAngle use the requested output language.
+- type, strength, suggestedFramework, sourceQuality, and directness are fixed enum values. Emit them exactly as listed above, in English, never translated.
+- candidateOwners and candidateWorkflows stay in English whatever the output language. They are matched against the seller's configured capabilities rather than read as prose, and a translated value cannot match.
+
 Strength rubric:
-- strong: exact entity, credible direct source, event normally within 6 months, fully supported summary, and a credible owner/workflow.
+- strong: exact entity, credible direct source, event normally within 6 months, fully supported summary, and a credible owner/workflow. Requires directness of direct or adjacent.
 - medium: factual event with credible sourcing, but timing or actionability still requires research.
 - weak: background-only evidence. Under this strict-precision policy, omit weak signals instead of padding the list.
 - Funding, hiring, leadership changes, earnings, and layoffs default to medium at most unless the source explicitly names an affected initiative or workflow.

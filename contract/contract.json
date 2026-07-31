@@ -1,7 +1,7 @@
 {
   "contractVersion": 1,
-  "contractHash": "38330fbdf4375ebe",
-  "generatedAt": "2026-07-31T14:33:27.171Z",
+  "contractHash": "98c857881fd5cb9b",
+  "generatedAt": "2026-07-31T16:27:47.188Z",
   "promptKeys": [
     "chat_system",
     "chat_personality_skeptical",
@@ -279,15 +279,18 @@
     },
     "sequences_system": {
       "kind": "ai",
-      "vars": [],
-      "requiredVars": [],
-      "deprecated": true
+      "vars": [
+        "tenantContext"
+      ],
+      "requiredVars": []
     },
     "sequences_user_template": {
       "kind": "ai",
-      "vars": [],
-      "requiredVars": [],
-      "deprecated": true
+      "vars": [
+        "context",
+        "sequenceLength"
+      ],
+      "requiredVars": []
     },
     "coach_user_template": {
       "kind": "ai",

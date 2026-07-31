@@ -112,5 +112,15 @@ For a fast local loop, point the gateway at this checkout instead of deploying:
   language, but the repo's own text is English).
 - Never hand-edit `contract/contract.json` or `generated/prompts.json`.
 - Never commit `tenant-prompt-archive-*.json` — customer data, and `.gitignore`d for that reason.
-- `sequences_system` and `sequences_user_template` are **dead**: `sdr_rp`'s `routes/ai/sequences.ts`
-  builds its prompt in code and never reads them. They are kept only to preserve current behaviour.
+- `sequences_system` and `sequences_user_template` are **no longer dead**. `sdr_rp`'s
+  `routes/ai/sequences.ts` stopped building its prompt in code and reads both at request time, so
+  their text governs runtime. Two consequences the gate cannot catch:
+  - **Their output is parsed, not read.** The route validates against a Zod envelope
+    (`{ sequence: [{ email, sendDay, type, subject, body }] }`) with a fixed five-value `type` enum,
+    and rejects the whole response otherwise. Changing the output contract in these two files
+    breaks generation outright — it does not degrade.
+  - `body` must carry the greeting and the sign-off. `output-validation.service.ts` looks for the
+    recipient's and sender's names in `body` alone, and a miss is a hard violation.
+- A prompt release whose `contractHash` differs from the running gateway's is **refused before the
+  symlink swap**. When a change here depends on new contract `vars`, the gateway carrying them has
+  to be deployed first; otherwise the deploy is a no-op with a confusing log line.
