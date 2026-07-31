@@ -2,6 +2,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Working Agreement
+
+Biased toward caution over speed. Use judgment on trivial tasks.
+
+**Think before coding.** State assumptions; ask when uncertain. Present multiple readings rather
+than silently picking one. If a simpler approach exists, say so.
+
+**Simplest thing that works.** Nothing speculative — no unrequested features, no abstractions for
+single-use code, no handling for impossible states.
+
+**Surgical changes.** Every changed line traces to the request. Don't improve adjacent prompts or
+reformat files you were not asked to touch. A prompt edit is a *behaviour* change: keep the diff
+small enough to reason about.
+
+**Verify, don't assume.** `bun run check` before every push. Report what actually happened,
+including failures.
+
 ## What this repo is
 
 The source of truth for every AI prompt in the Neurobound sales platform (`sdr_rp`). Prompts used to
@@ -75,6 +92,9 @@ Runs on every PR and every non-main branch push. Free, deterministic, no model c
 6. Render smoke — rendering with the contract vars leaves no literal `{{`.
 7. `generated/prompts.json` matches the sources.
 
+The artifact also carries `contractHash`, copied from `contract.json` at build time — that is what
+the deploy pre-flight compares against the live gateway.
+
 The gateway re-runs equivalent checks when it loads an artifact, against the contract the running
 binary was actually compiled with. A prompt that fails is **rejected and the previous one keeps
 serving** — so a bad deploy is a non-event, not an outage.
@@ -88,12 +108,27 @@ merge to main -> release.yml: gate, immutable tag vYYYY.MM.DD-N, stamped build
 promote      -> deploy-prompts.yml (env=prod)     deliberate workflow_dispatch
 ```
 
-Deploy = scp the artifact, atomic symlink swap, `pm2 sendSignal SIGHUP`, health check asserting
-`promptsVersion`, auto-revert on mismatch. **Rollback** = dispatch the previous tag; the last 10
-releases stay on disk.
+Each deploy, server-side (`server/deploy-prompts.sh`, installed as `/usr/local/bin/deploy-prompts`):
+
+1. **Pre-flight** — compare the artifact's `contractHash` with the target gateway's
+   `promptContractHash` from `/health`. Mismatch means the app release running there was built from
+   a different contract: the staged release is deleted, `REFUSED` is logged, **the symlink is never
+   touched**. Skipped with a warning if either side reports no hash, so neither repo can deadlock
+   the other when a contract change ships.
+2. Atomic symlink swap (`ln -sfn` + `mv -T`), then `pm2 sendSignal SIGHUP`.
+3. Health check asserting `promptsVersion` == the tag; **auto-revert** to the previous release on
+   mismatch.
+
+**Rollback** = dispatch the previous tag; the last 10 releases stay on disk.
 
 Verify what is live: `curl -fsS https://api.neurobound.tech/health` → `promptsVersion`,
-`promptsSource`. History: `/srv/prompts/deploy.log` on the server.
+`promptsSource`, `promptContractHash`, `lastPromptLoad`. History: `/srv/prompts/deploy.log`.
+
+A deploy that "did nothing" is almost always a refused or rejected artifact — check `deploy.log`
+and `lastPromptLoad.errors`.
+
+`server/deploy-prompts.sh` is **copied** to the server, not symlinked. Editing it here does nothing
+until it is reinstalled.
 
 ## Editing prompts
 
