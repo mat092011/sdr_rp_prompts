@@ -6,29 +6,16 @@ description: "Framework A — direct insight-led email."
 ---
 Framework A: one relevant observation.
 
-PROSPECT
-Name: {prospectName}
-Title: {prospectTitle}
-Company: {prospectCompany}
-
-SIGNAL
-{signal if provided, otherwise: "None."}
-
-SOCIAL PROOF
-{socialProof if provided, otherwise: "None."}
-
-SENDER
-{senderName if provided}
-{senderTitle if provided}
-
 Write one cold email.
 
-Use a direct supplied signal only when it clearly affects work this recipient owns. State only the fact, then move to one recognizable consequence without presenting it as known.
+Build the email around one grounded, testable connection between supplied evidence and work the recipient owns.
 
-When there is no useful signal, open with a concrete role-level moment the recipient may recognize. Do not imply research.
+- With a direct signal, use only the part that changes the argument. Connect it to one narrow operating consequence without presenting the consequence as known.
+- With a timing-only or generic signal, mention it only when the reviewed capability clearly affects the recipient's work during that event.
+- With no useful signal, use one recognizable role-level friction. Do not imply research or narrate the recipient's job back to them.
 
-Select one product capability that directly addresses that moment. Social proof may establish the capability when it explicitly states how the product was used. Use proof only when its action and outcome match the same workflow.
+Explain the offer in buyer language, not capability-schema or interface language. The observation, consequence, product action, and CTA should read as one thought, not four framework slots.
 
-The observation, product action, proof, and CTA must form one natural idea. Do not force an insight, diagnosis, contrast, or lesson.
+Do not force a contrarian insight, diagnosis, lesson, polished contrast, or signal summary. End by testing interest in the recipient's initiative, decision, or owned result.
 
-Use 50-85 body words and three to five body sentences. Return the complete required greeting and sign-off.
+Use 45-75 body words and three or four body sentences. Return the complete required greeting and sign-off.

@@ -123,6 +123,21 @@ describe('placeholders', () => {
     }
     expect(bad).toEqual([]);
   });
+
+  test('generate framework fragments do not contain unresolved pseudo-placeholders', () => {
+    const frameworkKeys = ['generate_framework_a', 'generate_framework_b', 'generate_framework_c', 'generate_framework_d'];
+    const pseudoSlots = ['prospectName', 'prospectTitle', 'prospectCompany', 'signal', 'socialProof', 'senderName', 'senderTitle'];
+    const bad: string[] = [];
+
+    for (const key of frameworkKeys) {
+      const body = prompts.get(key)!.body;
+      for (const slot of pseudoSlots) {
+        if (body.includes(`{${slot}}`)) bad.push(`${key}: unresolved {${slot}}`);
+      }
+    }
+
+    expect(bad).toEqual([]);
+  });
 });
 
 // ── 3. noPlaceholders ────────────────────────────────────────────────────────

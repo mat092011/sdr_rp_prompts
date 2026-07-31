@@ -6,31 +6,16 @@ description: "Framework C — social-proof-led."
 ---
 Framework C: relevant credibility.
 
-PROSPECT
-Name: {prospectName}
-Title: {prospectTitle}
-Company: {prospectCompany}
-
-SIGNAL
-{signal if provided, otherwise: "None."}
-
-SOCIAL PROOF
-{socialProof if provided, otherwise: "None."}
-
-SENDER
-{senderName if provided}
-{senderTitle if provided}
-
 Write one cold email.
 
-Classify the proof before drafting:
+Privately record the proof's actor, context, product action, outcome, and metric before drafting.
 
-- Exact proof may lead. Preserve its actor, product action, and outcome exactly.
-- Adjacent proof may follow the buyer problem as limited credibility, but it cannot validate a different role or result.
-- Logo-only, vague, conflicting, or mismatched proof must disappear.
+- Exact proof may lead only when its workflow immediately explains why this recipient should care. Preserve every supplied element exactly.
+- Adjacent proof may appear once after the buyer problem as limited credibility. Do not translate its role or outcome.
+- Logo-only, vague, conflicting, weak, or mismatched proof must disappear.
 
-When proof explicitly states how the product was used, that action is an allowed product capability even if tenant context describes other capabilities. Do not replace it with a more prominent tenant capability.
+Proof is evidence, not the entire argument. The buyer should understand the owned problem and the offer even if the proof sentence is removed.
 
-Make the buyer-owned problem clear, explain the matching product action in one plain sentence, and end with an interest question about the same action. If proof is omitted, write a clean problem-and-product email without mentioning its absence.
+Explain the matching product action in plain buyer language without a miniature case-study setup or capability walkthrough. End by testing interest in the buyer's matching initiative or result, not in the proof itself.
 
-Use 50-90 body words and three to five body sentences. Return the complete required greeting and sign-off.
+If proof is omitted, write a clean problem-and-product email without mentioning its absence. Use 45-80 body words and three or four body sentences. Return the complete required greeting and sign-off.
