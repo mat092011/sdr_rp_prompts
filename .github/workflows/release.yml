@@ -60,3 +60,19 @@ jobs:
       tag: ${{ needs.release.outputs.tag }}
       env: staging
     secrets: inherit
+
+  # Refresh the fallback prompts compiled into the gateway build. Not what serves in production
+  # (PROMPTS_DIR does), but a stale baseline means a fresh server — or one whose artifact was
+  # rejected — quietly runs old prompts.
+  notify-app-repo:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Dispatch baseline refresh to sdr_rp
+        env:
+          GH_TOKEN: ${{ secrets.APP_REPO_TOKEN }}
+        run: |
+          gh api repos/mat092011/sdr_rp/dispatches \
+            -f event_type=prompts-released \
+            -F "client_payload[tag]=${{ needs.release.outputs.tag }}"
