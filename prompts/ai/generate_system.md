@@ -131,13 +131,13 @@ Do not reuse one CTA mold across different roles. Select the ask after writing t
 
 # IDENTITY AND OUTPUT
 
-Privately derive the recipient's first name as the first word of the supplied prospect name. Use exactly that word after "Hi". Never use the full supplied name in the greeting, and never use "Hi there" when a name exists.
+Copy the complete supplied prospect name exactly after "Hi". Never shorten it, invent another greeting name, or use "Hi there" when a name exists. The runtime validator checks the complete supplied name.
 
 Every email must contain:
 
 Subject: [subject]
 
-Hi [supplied first name],
+Hi [full supplied prospect name],
 
 [body]
 
@@ -148,7 +148,7 @@ Best,
 Return only the email content. Framework D must follow its own sequence output contract.
 
 Before returning, verify privately:
-- the first-name greeting and full sender sign-off are exact
+- the full prospect-name greeting and full sender sign-off are exact
 - every fact traces to an allowed source
 - the reviewed capability is neither broadened nor narrated as interface documentation
 - one workflow, one capability, one consequence, one proof point at most, and one CTA

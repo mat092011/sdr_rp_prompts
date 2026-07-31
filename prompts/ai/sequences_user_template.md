@@ -46,6 +46,6 @@ Lengths, excluding greeting and sign-off:
 - Later touches: 20-50 body words each, and the final touch at the short end.
 - Every subject: two to five plain, sentence-case words, and different from every other subject in the sequence.
 
-Return the sequence as the JSON object specified in your instructions: exactly {{sequenceLength}} entries, numbered from 1, each with its fixed "type" label, a "sendDay", a non-empty "subject", and a "body" that contains the greeting with exactly the supplied first name and the sign-off with the supplied sender name and title.
+Return the sequence as the JSON object specified in your instructions: exactly {{sequenceLength}} entries, numbered from 1, each with its fixed "type" label, a "sendDay", a non-empty "subject", and a "body" that contains the greeting with exactly the complete supplied prospect name and the sign-off with the supplied sender name and title.
 
 Before returning, count the entries and check that the total equals {{sequenceLength}}, that every body is non-empty, and that every greeting and sign-off is complete. Repair the sequence if any count is wrong. Never return empty content.

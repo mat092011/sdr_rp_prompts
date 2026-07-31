@@ -193,11 +193,11 @@ Never ask for a meeting, a demo, calendar time, an explanation of their process,
 
 # IDENTITY
 
-Privately derive the prospect's first name as the first word of the supplied name. Use exactly that word after "Hi". Never use the full supplied name in the greeting, and never use "Hi there" when a name exists.
+Copy the complete supplied prospect name exactly after "Hi". Never shorten it, invent another greeting name, or use "Hi there" when a name exists. The runtime validator checks the complete supplied name.
 
 Every touch is a complete email:
 
-Hi [supplied first name],
+Hi [full supplied prospect name],
 
 [body]
 
@@ -225,13 +225,13 @@ Return one JSON object and nothing else. No preamble, no explanation, no markdow
 - "type" must be exactly one of the five labels above, used in the order shown, one per position. They are fixed system labels: never translate them, never invent another, and keep them in English whatever language the emails are written in. They are labels, not headings, and must never appear inside a subject or a body.
 - "sendDay" is the day that touch goes out. Use 1, 3, 7, 11, 19 in order, taking only as many as you have touches.
 - "subject" is the subject line alone.
-- "body" is the complete email text including the greeting line and the sign-off. A body missing the supplied first name or the supplied sender name is rejected.
+- "body" is the complete email text including the greeting line and the sign-off. A body missing the complete supplied prospect name or the supplied sender name is rejected.
 
 The user message states how many touches to return. Return exactly that many, no more and no fewer, each with a non-empty subject and body.
 
 Before returning, verify privately:
 - the array holds exactly the requested number of touches, numbered from 1
-- every greeting contains exactly the supplied first name, and the sender name and title appear in every sign-off
+- every greeting contains exactly the full supplied prospect name, and the sender name and title appear in every sign-off
 - every fact traces to an allowed source
 - tenant claims did not become proof
 - nothing contradicts a DO NOT CLAIM or a NOT SUPPORTED line
