@@ -1,0 +1,7 @@
+# Force LF everywhere. Two things break otherwise:
+#   - server/deploy-prompts.sh runs on Linux; CRLF makes bash fail with $'\r': command not found
+#   - CRLF inside a prompt body changes the bytes sent to the model and makes
+#     `bun scripts/build.ts --check` disagree between a Windows and a Linux checkout
+* text=auto eol=lf
+*.png binary
+*.jpg binary

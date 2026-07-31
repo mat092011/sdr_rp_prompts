@@ -1,0 +1,5 @@
+node_modules/
+*.log
+
+# Customer data. The tenant prompt archive must never be committed to this repo.
+tenant-prompt-archive-*.json

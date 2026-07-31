@@ -1,0 +1,23 @@
+{
+  "name": "@neurobound/prompts",
+  "version": "1.0.0",
+  "description": "AI prompt text for the Neurobound sales platform. Source of truth; deploys independently of the app.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "generated",
+    "prompts",
+    "contract"
+  ],
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "test": "bun test test/",
+    "check": "bun run build && bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.6.3"
+  }
+}

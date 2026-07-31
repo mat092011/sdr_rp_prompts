@@ -1,0 +1,32 @@
+name: Validate prompts
+
+# Runs on branches too, not just PRs: staging experiments are deployed straight from a branch
+# without ever opening a PR, and a broken placeholder there shows up as strange model behaviour
+# during a demo rather than as a red check.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      # Rule 7 — the committed artifact must match the prompt sources.
+      - name: Artifact is fresh
+        run: bun scripts/build.ts --check
+
+      # Rules 1-6 — completeness, placeholder bounds, injected fragments, pillar lines,
+      # text validity, render smoke. No API key, no model calls, no cost.
+      - name: Contract gate
+        run: bun test test/

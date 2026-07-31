@@ -1,0 +1,62 @@
+name: Release prompts
+
+# Merge to main -> gate -> immutable tag -> auto-deploy to staging.
+# Production is never touched here; promoting to prod is a deliberate deploy-prompts.yml dispatch.
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-prompts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    uses: ./.github/workflows/validate.yml
+
+  release:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Compute tag
+        id: tag
+        run: |
+          DATE=$(date -u +%Y.%m.%d)
+          N=1
+          while git rev-parse "v${DATE}-${N}" >/dev/null 2>&1; do N=$((N + 1)); done
+          echo "tag=v${DATE}-${N}" >> "$GITHUB_OUTPUT"
+
+      # Stamp the version into the artifact so /health can report exactly what is running.
+      - name: Build stamped artifact
+        env:
+          PROMPTS_VERSION: ${{ steps.tag.outputs.tag }}
+        run: bun install --frozen-lockfile && bun run build
+
+      - name: Tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ steps.tag.outputs.tag }}" -m "Prompts ${{ steps.tag.outputs.tag }}"
+          git push origin "${{ steps.tag.outputs.tag }}"
+
+  staging:
+    needs: release
+    uses: ./.github/workflows/deploy-prompts.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+      env: staging
+    secrets: inherit
