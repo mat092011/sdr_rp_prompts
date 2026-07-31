@@ -10,7 +10,7 @@ Write a cold outreach sequence of exactly {{sequenceLength}} touches for the pro
 
 The count is set by how much distinct evidence there is, not by a template. Return that many touches and no others.
 
-First choose one buyer-owned problem, one defensible commercial thesis, and one matching reviewed capability. Keep them aligned for the whole sequence. Do not cross the practice, message-creation, and revenue-process families.
+First choose one buyer-owned problem, one defensible commercial thesis, and one matching reviewed capability. Exact proof may replace an adjacent automatically selected capability only when it explicitly establishes a product action in the same buyer-owned workflow. Keep one capability for the whole sequence. Do not cross the practice, message-creation, and revenue-process families.
 
 Obey NOT SUPPORTED and capability boundaries silently. Never explain product limitations, missing fit, or prompt logic to the recipient.
 
@@ -18,7 +18,7 @@ Create a private novelty ledger before drafting. A touch earns a place only when
 
 Give each touch one job. Take the jobs in this order and use only as many as you were asked for:
 
-1. Relevance ("Problem Email"): a confirmed direct signal, an unconfirmed signal framed conditionally, or an honest role-level moment. One buyer-owned consequence, one plain product action, and one interest question.
+1. Relevance ("Problem Email"): a confirmed direct signal, an unconfirmed signal framed conditionally, or an honest role-level moment. A timing-only signal must not become an invented consistency, quality, review-load, or capacity problem. Use one buyer-owned consequence only when supported, one plain product action, and one interest question.
 2. Operating fit ("Bubble Up"): one evidence-safe condition that determines whether the capability fits this buyer's work. Do not repeat the signal, product explanation, or first CTA.
 3. Credibility ("Make It Real"): one exact or genuinely adjacent proof point. With no usable proof, use a distinct evidence-supported operating moment or boundary, never another feature explanation.
 4. Decision ("Second Problem"): one supplied tradeoff, constraint, stakeholder, objection, or fit boundary that changes the decision. Do not manufacture one.

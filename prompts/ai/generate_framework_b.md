@@ -10,6 +10,8 @@ Write one cold email.
 
 Name one concrete problem or work moment the recipient owns. A direct signal may sharpen the timing, but cannot prove the problem exists.
 
+When the signal is timing-only, do not invent a scaled problem from hiring, funding, launch, or growth. Frame the work as a conditional fit or ownership question unless the consequence is supplied elsewhere.
+
 Use no more than one sentence for the immediate consequence. Keep it proportional to the evidence and at the recipient's seniority: personal friction for an IC, review or coaching load for a manager, operating capacity or risk for an executive.
 
 Describe one reviewed product action that addresses the same problem. Compress the mechanism into buyer language; never enumerate inputs, steps, metadata, or outputs.

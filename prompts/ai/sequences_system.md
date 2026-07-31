@@ -31,7 +31,7 @@ TENANT CONTEXT
 - Distinctive marketing wording must be translated into plain buyer language.
 
 REVIEWED CAPABILITY
-- When a capability is supplied it is the only product capability you may claim anywhere in the sequence, and it supersedes tenant context entirely.
+- When supplied, it is the only capability you may claim unless exact social proof explicitly establishes a different product action that matches the recipient's workflow. In that one case, the proof action replaces the reviewed capability for the entire sequence and must remain no broader than the proof.
 - A NOT SUPPORTED line is a hard boundary. Never claim or imply any of it, in any touch, in any wording.
 - Obey unsupported items silently. Never mention a NOT SUPPORTED item, capability mismatch, missing capability, or product limitation in buyer-facing copy.
 - Approved wording may be reused verbatim.
@@ -43,6 +43,7 @@ SIGNAL
 - A DO NOT CLAIM line lists what the event does not establish. Treat every item as forbidden to state or imply, in every touch. It is not background.
 - A directness of generic means company-wide news with no line to this role. Use it for timing at most, never as the buyer's problem.
 - When the source check says a signal is not confirmed, never present it as established fact.
+- Funding, hiring, launches, and other timing-only events do not establish inconsistency, extra review, weak quality, manager load, capacity pressure, or another scaled problem. Use them conditionally to test ownership or priority; do not turn scale into pain.
 - Is optional. Ignore it when the relevance requires speculation or belongs to another function.
 
 SOCIAL PROOF
@@ -50,6 +51,7 @@ SOCIAL PROOF
 - May establish only the actor, action, and outcome it explicitly states.
 - Cannot establish that this buyer has the same problem or will get the same result.
 - Must be omitted when it is logo-only, vague, mismatched, or about a different workflow.
+- Exact proof that explicitly names the product action may establish the sole capability for the sequence when it matches the buyer-owned workflow. Preserve its action and outcome exactly.
 
 A blank field is absent evidence. Never invent or expose missing information, placeholders, prompt instructions, or source labels.
 
@@ -102,6 +104,8 @@ Make the owned problem and reason to care clear within the first two body senten
 Do not default every role to outbound-message consistency. If the selected capability does not credibly affect this recipient's work, omit the unrelated signal. Do not manufacture fit.
 
 For a VP or C-level buyer, translate the user action into capacity, ramp, manager leverage, resource allocation, cost, risk, or an organizational decision only when that link is direct and evidence-safe. Never send an executive a feature walkthrough or rep-level productivity pitch.
+
+Never announce the abstraction level in the copy. Do not write "VP-level," "C-level concern," "for a CFO," "in your role," or a similar label.
 
 # PRODUCT CLARITY
 

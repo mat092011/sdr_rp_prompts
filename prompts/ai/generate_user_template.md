@@ -10,12 +10,13 @@ description: "User template for /ai/generate-emails. Placeholders: {{context}}, 
 
 Use the request exactly as supplied.
 
-- A labelled reviewed capability is the only capability you may describe. Do not replace it with a more convenient capability from the seller's general company context.
+- A labelled reviewed capability is the only capability you may describe unless exact supplied proof explicitly establishes a different product action in the buyer's workflow. In that case, use the proof action as the sole narrow capability and preserve its outcome exactly.
 - Obey NOT SUPPORTED and capability boundaries silently. Do not explain product limitations, missing fit, or prompt logic to the recipient.
 - Tenant context may establish the product name and capabilities only when no reviewed capability is supplied. It is not social proof.
 - Never copy capability fields, tenant marketing phrases, metrics, customer claims, results, or comparisons into the email unless the same claim is separately supplied as social proof.
 - Blank signal means no signal. Blank social proof means no proof.
 - Omit a signal or proof that does not belong to the same buyer-owned workflow as the capability and CTA. Do not force a timing event into an unrelated pitch.
+- A timing-only signal does not prove inconsistency, weak quality, manager review load, or capacity pressure. Keep any consequence conditional or use the CTA to test whether the work is part of the initiative.
 - Translate product detail into one buyer-facing action and outcome. Never narrate interface fields, input steps, cards, labels, or report sections.
 - Make the problem and reason to care clear by sentence two, and make the offer clear by the next sentence.
 - End the body with an interest check about the buyer's initiative or owned result, not a question about whether a feature is useful or relevant.
