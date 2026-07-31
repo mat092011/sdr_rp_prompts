@@ -1,6 +1,7 @@
 {
   "contractVersion": 1,
-  "generatedAt": "2026-07-31T12:25:13.409Z",
+  "contractHash": "38330fbdf4375ebe",
+  "generatedAt": "2026-07-31T14:41:56.927Z",
   "promptKeys": [
     "chat_system",
     "chat_personality_skeptical",
