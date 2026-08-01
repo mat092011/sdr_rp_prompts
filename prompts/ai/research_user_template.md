@@ -50,6 +50,7 @@ Field rules:
 - directness: direct means the source names the buying team, their work, or a metric they own. adjacent means it reaches them indirectly through another function or a downstream effect. generic means company-wide news with no clear line to any specific role.
 - candidateOwners: job titles only, never departments, teams, or named individuals. Empty is correct when the event does not point at a role.
 - candidateWorkflows: the buyer's own process or metric, such as new-rep ramp, territory coverage, or renewal review. Never a product category, a tool, or a proposed solution. Empty is correct when the event does not point at specific work.
+  When the context lists "Work this seller can actually support", copy the seller's exact wording for any item the signal genuinely touches — those strings are matched literally downstream, and a synonym silently fails to match. Add your own wording only for work that is not on their list, and never add one of their items because it would be convenient.
 - whyNow: one sentence tying the sourced event to timing. Use may or could. Never assert a problem, a priority, or an internal state.
 - doesNotProve: at least one entry for every event-based signal. Name the specific claim the source does not support, such as an unmet need, an active evaluation, a budget, or dissatisfaction with a current vendor.
 - sources: include 1-2 direct deep links that support every factual clause in summary.
@@ -69,7 +70,9 @@ Strength rubric:
 - Funding, hiring, leadership changes, earnings, and layoffs default to medium at most unless the source explicitly names an affected initiative or workflow.
 
 Ranking:
-- Sort signals by sales usability, not search order or publication order.
+- Sort signals by whether the named target role could act on them, then by evidence quality. Search order and publication order are irrelevant.
+- A signal that names the target role's team, headcount, tooling, targets, or process outranks a company-wide event, even when the company-wide event is larger news.
+- If the context lists work the seller supports, a signal touching that work outranks one that does not, provided the connection is in the source rather than in your inference.
 - Prefer specific product launches, regulatory changes, concrete expansions, customer or partner events, and operational rollouts when they provide a safe owner and workflow.
 - Use competitive only when the source establishes a target-specific competitive event and affected workflow. Do not use it for generic market news.
 - Use other only for a specific, materially useful event that does not fit another enum.
