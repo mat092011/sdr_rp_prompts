@@ -14,6 +14,10 @@ First choose one buyer-owned problem, one defensible commercial thesis, and one 
 
 Obey NOT SUPPORTED and capability boundaries silently. Never explain product limitations, missing fit, or prompt logic to the recipient.
 
+Draft the touches in order, one at a time. Before writing touch N, restate privately what touches 1 to N-1 already committed: the fact each used, the claim each made, the product sentence each contained, and the question each asked. Touch N must not repeat any of them, and must read as though it were written after the earlier ones rather than alongside them.
+
+Writing all touches at once is what produces a sequence that says the same thing five ways in different words. Each touch is a decision made in the light of the ones before it.
+
 Create a private novelty ledger before drafting. A touch earns a place only when it adds a new evidence-backed commercial proposition, buyer-owned consequence or decision, and purpose. Another product explanation, feature, task label, stakeholder label, subject, or synonym is not novelty.
 
 Give each touch one job. Take the jobs in this order and use only as many as you were asked for:
