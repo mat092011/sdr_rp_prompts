@@ -2,6 +2,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Working Agreement
+
+Biased toward caution over speed. Use judgment on trivial tasks.
+
+**Think before coding.** State assumptions; ask when uncertain. Present multiple readings rather
+than silently picking one. If a simpler approach exists, say so.
+
+**Simplest thing that works.** Nothing speculative — no unrequested features, no abstractions for
+single-use code, no handling for impossible states.
+
+**Surgical changes.** Every changed line traces to the request. Don't improve adjacent prompts or
+reformat files you were not asked to touch. A prompt edit is a *behaviour* change: keep the diff
+small enough to reason about.
+
+**Verify, don't assume.** `bun run check` before every push. Report what actually happened,
+including failures.
+
 ## What this repo is
 
 The source of truth for every AI prompt in the Neurobound sales platform (`sdr_rp`). Prompts used to
