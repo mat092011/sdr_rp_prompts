@@ -5,10 +5,13 @@ export interface PromptMeta {
 }
 
 export interface PromptBundle {
-  /** Release tag, or "dev" for a local build. */
+  /** Release tag, or "dev" for a local build. Stamped at deploy time. */
   version: string;
-  /** Shape version of contract/contract.json this bundle was built against. */
-  contractVersion: number;
+  /**
+   * Fingerprint of the gateway contract the gate validated this bundle against, stamped at
+   * deploy time from the target's GET /prompt-contract. Empty in a committed or local build.
+   */
+  contractHash: string;
   generatedAt: string;
   train: Record<string, string>;
   ai: Record<string, string>;
@@ -19,7 +22,7 @@ declare const bundle: PromptBundle;
 export default bundle;
 
 export const version: string;
-export const contractVersion: number;
+export const contractHash: string;
 export const train: Record<string, string>;
 export const ai: Record<string, string>;
 export const meta: Record<string, PromptMeta>;

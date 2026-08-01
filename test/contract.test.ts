@@ -1,12 +1,20 @@
 /**
- * The gate. Every PR runs this; nothing reaches staging or prod without it passing.
+ * The gate. Every push runs this; nothing reaches staging or prod without it passing.
  *
- * It validates the prompt text in this repo against contract/contract.json, which is generated
- * from the gateway's own PROMPT_CONTRACT (sdr_rp: gateway/scripts/export-prompt-contract.ts).
- * The rules are deliberately duplicated here rather than imported: this repo cannot import
- * TypeScript from the app repo, and the gateway re-runs the same checks on load, so a prompt is
- * validated twice — once against the contract as committed, once against the contract the running
- * binary was actually compiled with.
+ * The contract is fetched **live** from the environment this run targets:
+ *
+ *   CONTRACT_URL   default https://api-staging.neurobound.tech/prompt-contract
+ *   CONTRACT_FILE  a local export, for working offline or against an unreleased contract
+ *                  (sdr_rp: bun gateway/scripts/export-prompt-contract.ts /tmp/contract.json)
+ *
+ * It used to be read from a committed contract.json kept in sync by a workflow that opened pull
+ * requests. That is precisely how the repos drifted — releases v2026.07.31-7 onward passed a gate
+ * built on a contract no deployed gateway ran. Fetching from the deploy target means "the gate is
+ * green" and "these prompts work there" are the same statement, and there is no copy to go stale.
+ *
+ * The rules stay duplicated here rather than imported: this repo cannot import TypeScript from the
+ * app repo, and the gateway re-runs equivalent checks on load. So a prompt is validated twice —
+ * here against the contract the target serves, and there against the one it compiled.
  */
 import { describe, expect, test } from 'bun:test';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -24,6 +32,7 @@ interface ContractEntry {
 
 interface Contract {
   contractVersion: number;
+  contractHash: string;
   promptKeys: string[];
   aiPromptKeys: string[];
   aiPromptCategories: string[];
@@ -32,7 +41,38 @@ interface Contract {
   contract: Record<string, ContractEntry>;
 }
 
-const contract = JSON.parse(readFileSync(resolve(ROOT, 'contract', 'contract.json'), 'utf8')) as Contract;
+/** The payload shape this gate understands. A gateway serving anything else fails loudly. */
+const SUPPORTED_CONTRACT_VERSION = 1;
+const DEFAULT_CONTRACT_URL = 'https://api-staging.neurobound.tech/prompt-contract';
+
+async function loadContract(): Promise<Contract> {
+  const file = process.env.CONTRACT_FILE;
+  if (file) {
+    console.log(`contract: ${file}`);
+    return JSON.parse(readFileSync(resolve(file), 'utf8')) as Contract;
+  }
+
+  const url = process.env.CONTRACT_URL ?? DEFAULT_CONTRACT_URL;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(
+      `cannot read the contract from ${url} (HTTP ${response.status}). The target gateway must be ` +
+        'reachable and serving GET /prompt-contract, or set CONTRACT_FILE to a local export.',
+    );
+  }
+  const loaded = (await response.json()) as Contract;
+  console.log(`contract: ${url} -> ${loaded.contractHash}`);
+  return loaded;
+}
+
+const contract = await loadContract();
+
+if (contract.contractVersion !== SUPPORTED_CONTRACT_VERSION) {
+  throw new Error(
+    `contract shape v${contract.contractVersion}, this gate understands v${SUPPORTED_CONTRACT_VERSION}. ` +
+      'Update test/contract.test.ts before deploying prompts against it.',
+  );
+}
 const invalidChars = new RegExp(contract.invalidCharsRegex);
 const allKeys = [...contract.promptKeys, ...contract.aiPromptKeys];
 

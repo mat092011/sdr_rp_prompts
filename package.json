@@ -8,8 +8,7 @@
   "files": [
     "src",
     "generated",
-    "prompts",
-    "contract"
+    "prompts"
   ],
   "scripts": {
     "build": "bun scripts/build.ts",
