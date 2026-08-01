@@ -3,3 +3,8 @@ node_modules/
 
 # Customer data. The tenant prompt archive must never be committed to this repo.
 tenant-prompt-archive-*.json
+
+# The contract is fetched live from the target's GET /prompt-contract. A committed copy is what
+# let this repo gate against a contract no deployed gateway ran. Local exports for offline runs
+# (bun gateway/scripts/export-prompt-contract.ts) land here and stay untracked.
+contract/

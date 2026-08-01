@@ -1,0 +1,232 @@
+name: Prompts
+
+# One workflow for the whole prompt lifecycle. It replaced validate.yml + release.yml +
+# deploy-prompts.yml, which between them auto-tagged on merge, called each other as reusable
+# workflows, and dispatched a cross-repo event that opened a pull request per release.
+#
+#   push to a branch   gate only, against staging's live contract
+#   push a tag v*      gate -> deploy to staging -> report whether prod could take it
+#   workflow_dispatch  gate -> deploy the given tag to the chosen environment
+#
+# Tags are created by hand, which is the point: a tag can be cut from a *branch*, so prompts that
+# need a contract still under review on an app feature branch can reach staging without that
+# branch being merged to main first.
+#
+#   git tag v2026.08.02-1 && git push origin v2026.08.02-1
+on:
+  push:
+    branches-ignore: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to deploy (e.g. v2026.08.01-1)'
+        required: true
+      env:
+        description: 'Target environment'
+        type: choice
+        options: [staging, prod]
+        default: staging
+
+# Serialised per target. A branch push shares staging's slot; the gate takes ~30s, so the
+# conservative grouping costs nothing and keeps two deploys off the same symlink.
+concurrency:
+  group: prompts-${{ github.event_name == 'workflow_dispatch' && inputs.env || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      target: ${{ steps.resolve.outputs.target }}
+      tag: ${{ steps.resolve.outputs.tag }}
+      deploy: ${{ steps.resolve.outputs.deploy }}
+      ref: ${{ steps.resolve.outputs.ref }}
+      base: ${{ steps.resolve.outputs.base }}
+      contract_hash: ${{ steps.contract.outputs.hash }}
+    steps:
+      - name: Resolve target
+        id: resolve
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_ENV: ${{ inputs.env }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            TARGET="$INPUT_ENV"; TAG="$INPUT_TAG"; DEPLOY=true; REF="$INPUT_TAG"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            TARGET=staging;      TAG="$REF_NAME";  DEPLOY=true; REF="$REF_NAME"
+          else
+            TARGET=staging;      TAG=dev;          DEPLOY=false; REF="${{ github.sha }}"
+          fi
+
+          if [ "$DEPLOY" = "true" ]; then
+            [[ "$TAG" =~ ^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+$ ]] || { echo "::error::bad tag: $TAG"; exit 1; }
+          fi
+
+          case "$TARGET" in
+            prod)    BASE=https://api.neurobound.tech ;;
+            staging) BASE=https://api-staging.neurobound.tech ;;
+            *) echo "::error::bad env: $TARGET"; exit 1 ;;
+          esac
+
+          {
+            echo "target=$TARGET"
+            echo "tag=$TAG"
+            echo "deploy=$DEPLOY"
+            echo "ref=$REF"
+            echo "base=$BASE"
+          } >> "$GITHUB_OUTPUT"
+          echo "$TARGET / $TAG / deploy=$DEPLOY / $BASE"
+
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.resolve.outputs.ref }}
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      # The contract is read from the environment this run targets, not from a file in this repo.
+      # Nothing to keep in sync means nothing to drift: a green gate and "these prompts work on
+      # that gateway" become the same statement.
+      - name: Fetch the target's contract
+        id: contract
+        env:
+          BASE: ${{ steps.resolve.outputs.base }}
+        run: |
+          set -euo pipefail
+          curl -fsS "$BASE/prompt-contract" -o /tmp/contract.json
+          HASH=$(bun -e 'console.log(JSON.parse(await Bun.file("/tmp/contract.json").text()).contractHash)')
+          [ -n "$HASH" ] || { echo "::error::$BASE serves no contractHash"; exit 1; }
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+          echo "contract $HASH from $BASE"
+
+      # Rule 7 — the committed artifact must match the prompt sources.
+      - name: Artifact is fresh
+        run: bun scripts/build.ts --check
+
+      # Rules 1-6 — completeness, placeholder bounds, injected fragments, pillar lines, text
+      # validity, render smoke. No API key, no model calls, no cost.
+      - name: Contract gate
+        env:
+          CONTRACT_FILE: /tmp/contract.json
+        run: bun test test/
+
+  deploy:
+    needs: gate
+    if: needs.gate.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ needs.gate.outputs.target }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.gate.outputs.ref }}
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      # version and contractHash describe the release, not the prompt text, so the committed
+      # artifact carries neither. Stamping the hash the gate actually validated against is what
+      # gives the server-side pre-flight teeth: if the app redeployed between the gate and here,
+      # the fingerprints no longer match and the swap is refused instead of racing through.
+      - name: Stamp the artifact
+        env:
+          PROMPTS_VERSION: ${{ needs.gate.outputs.tag }}
+          PROMPTS_CONTRACT_HASH: ${{ needs.gate.outputs.contract_hash }}
+        run: |
+          set -euo pipefail
+          bun run build
+          bun -e '
+            const b = JSON.parse(await Bun.file("generated/prompts.json").text());
+            const want = [process.env.PROMPTS_VERSION, process.env.PROMPTS_CONTRACT_HASH];
+            if (b.version !== want[0] || b.contractHash !== want[1]) {
+              console.error("stamp failed:", b.version, b.contractHash, "expected", ...want);
+              process.exit(1);
+            }
+            console.log("stamped", b.version, b.contractHash);
+          '
+
+      # PROMPTS_SSH_KEY is a dedicated key whose authorized_keys entry pins
+      # command="/usr/local/bin/deploy-prompts". It cannot run arbitrary commands on the server
+      # and cannot read ~/.pg-prod.env. Do not reuse sdr_rp's SSH_PRIVATE_KEY here.
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.PROMPTS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Ship artifact
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.PROMPTS_SSH_USER }}
+          TAG: ${{ needs.gate.outputs.tag }}
+          TARGET: ${{ needs.gate.outputs.target }}
+        run: |
+          set -euo pipefail
+          # The forced command reads: line 1 = tag, line 2 = env, remainder = prompts.json. It
+          # performs the contract pre-flight, swap, health check and automatic revert server-side;
+          # the runner never gets a shell, so a leaked key can only replace prompt text.
+          { printf '%s\n%s\n' "$TAG" "$TARGET"; cat generated/prompts.json; } \
+            | ssh -o BatchMode=yes -o ConnectTimeout=15 "$SSH_USER@$SSH_HOST"
+
+      # The server script already health-checks and reverts on its own; this is the same assertion
+      # from outside, through Caddy, and it additionally insists the artifact was *accepted*
+      # (source "dir", lastPromptLoad.ok) rather than merely present on disk.
+      - name: Verify live version
+        env:
+          BASE: ${{ needs.gate.outputs.base }}
+          TAG: ${{ needs.gate.outputs.tag }}
+        run: |
+          set -euo pipefail
+          curl -fsS "$BASE/health" -o /tmp/health.json
+          cat /tmp/health.json; echo ""
+          bun -e '
+            const h = JSON.parse(await Bun.file("/tmp/health.json").text());
+            const tag = process.env.TAG;
+            if (h.promptsVersion !== tag || h.promptsSource !== "dir" || !h.lastPromptLoad?.ok) {
+              console.error(`::error::expected ${tag} from dir, got ${h.promptsVersion} from ${h.promptsSource}`,
+                            JSON.stringify(h.lastPromptLoad?.errors ?? []));
+              process.exit(1);
+            }
+            console.log("live:", h.promptsVersion, h.promptsSource);
+          '
+
+      # Informational only. After a tag lands on staging, say whether prod could take it today —
+      # it cannot if prod runs an older contract, and knowing that here beats discovering it when
+      # the promotion is refused.
+      - name: Prod readiness
+        if: needs.gate.outputs.target == 'staging'
+        env:
+          HASH: ${{ needs.gate.outputs.contract_hash }}
+          TAG: ${{ needs.gate.outputs.tag }}
+        run: |
+          set -euo pipefail
+          PROD=$(curl -fsS https://api.neurobound.tech/prompt-contract \
+            | bun -e 'console.log(JSON.parse(await Bun.stdin.text()).contractHash)' || echo "")
+          if [ "$PROD" = "$HASH" ]; then
+            echo "✅ prod runs contract \`$PROD\` — \`$TAG\` can be promoted now." >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "⚠️ prod is **not** ready for \`$TAG\`."
+              echo ""
+              echo "| | contract |"
+              echo "|---|---|"
+              echo "| staging (validated) | \`$HASH\` |"
+              echo "| prod (live) | \`${PROD:-unreachable}\` |"
+              echo ""
+              echo "Deploy the app to prod first; the prompt promotion would be refused before the swap."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

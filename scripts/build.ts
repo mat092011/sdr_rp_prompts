@@ -7,8 +7,16 @@
  *   bun scripts/build.ts            # writes generated/prompts.json
  *   bun scripts/build.ts --check    # fails if the committed file is stale (used by CI)
  *
- * Version comes from PROMPTS_VERSION (set by the release workflow from the git tag) and falls
- * back to "dev" so a local build is always distinguishable from a released one.
+ * Two fields are stamped at deploy time rather than baked in here, because both describe the
+ * release rather than the prompt text:
+ *
+ *   PROMPTS_VERSION       the git tag; "dev" for a local build
+ *   PROMPTS_CONTRACT_HASH fingerprint of the contract the gate validated against, read live from
+ *                         the target environment's GET /prompt-contract
+ *
+ * Keeping the hash out of the committed artifact is what lets the server-side pre-flight mean
+ * something: it compares the hash the gate actually validated against with the one the gateway is
+ * running right now, so an app release that lands mid-deploy is caught instead of racing through.
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -26,7 +34,6 @@ export interface PromptMeta {
 
 export interface PromptBundle {
   version: string;
-  contractVersion: number;
   /** Fingerprint of the gateway contract this artifact was validated against. */
   contractHash: string;
   generatedAt: string;
@@ -89,17 +96,11 @@ const meta: Record<string, PromptMeta> = {};
 const trainCount = readDir('train', train, meta);
 const aiCount = readDir('ai', ai, meta);
 
-const contract = JSON.parse(readFileSync(resolve(ROOT, 'contract', 'contract.json'), 'utf8')) as {
-  contractVersion: number;
-  contractHash: string;
-};
-
 const bundle: PromptBundle = {
   version: process.env.PROMPTS_VERSION ?? 'dev',
-  contractVersion: contract.contractVersion,
   // Travels to the server so the deploy can refuse an artifact validated against a contract the
   // target gateway does not actually run — before the symlink is touched.
-  contractHash: contract.contractHash,
+  contractHash: process.env.PROMPTS_CONTRACT_HASH ?? '',
   // Stable under --check: a differing timestamp must not be reported as staleness.
   generatedAt: new Date().toISOString(),
   train,
@@ -111,10 +112,13 @@ function serialise(b: PromptBundle): string {
   return `${JSON.stringify(b, null, 2)}\n`;
 }
 
-/** Compare everything except the fields that legitimately move on every build. */
+/**
+ * Compare prompt content only. version, contractHash and generatedAt are stamped per deploy, so a
+ * difference in any of them is expected and must not be reported as staleness.
+ */
 function isStale(committed: string, fresh: PromptBundle): boolean {
   const parsed = JSON.parse(committed) as PromptBundle;
-  const strip = (b: PromptBundle) => JSON.stringify({ train: b.train, ai: b.ai, meta: b.meta, contractVersion: b.contractVersion, contractHash: b.contractHash });
+  const strip = (b: PromptBundle) => JSON.stringify({ train: b.train, ai: b.ai, meta: b.meta });
   return strip(parsed) !== strip(fresh);
 }
 

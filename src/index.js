@@ -6,4 +6,4 @@
 import bundle from '../generated/prompts.json' with { type: 'json' };
 
 export default bundle;
-export const { version, contractVersion, train, ai, meta } = bundle;
+export const { version, contractHash, train, ai, meta } = bundle;
