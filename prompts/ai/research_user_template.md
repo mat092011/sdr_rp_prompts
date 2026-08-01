@@ -26,6 +26,7 @@ Return a JSON object with exactly this structure and no additional keys:
       "candidateOwners": ["job title that plausibly owns the implied problem"],
       "candidateWorkflows": ["buyer-owned process or metric this event touches"],
       "whyNow": "one cautious sentence on why this makes contact timely",
+      "secondOrderConsequence": "what this event sets in motion for the target role",
       "doesNotProve": ["what this signal does not establish"],
       "sources": [
         {
@@ -52,6 +53,7 @@ Field rules:
 - candidateWorkflows: the buyer's own process or metric, such as new-rep ramp, territory coverage, or renewal review. Never a product category, a tool, or a proposed solution. Empty is correct when the event does not point at specific work.
   When the context lists "Work this seller can actually support", copy the seller's exact wording for any item the signal genuinely touches — those strings are matched literally downstream, and a synonym silently fails to match. Add your own wording only for work that is not on their list, and never add one of their items because it would be convenient.
 - whyNow: one sentence tying the sourced event to timing. Use may or could. Never assert a problem, a priority, or an internal state.
+- secondOrderConsequence: the single most useful field here. One sentence naming what the event sets in motion for the target role — not the event, and not a problem you claim they have. "They were acquired" is a fact; "they completed an acquisition, so two sets of processes now have to be reconciled" is what makes it worth writing about. Derive it from the event itself, phrase it as what is now in motion rather than as something going wrong, and leave it empty rather than inventing a consequence the event does not support.
 - doesNotProve: at least one entry for every event-based signal. Name the specific claim the source does not support, such as an unmet need, an active evaluation, a budget, or dissatisfaction with a current vendor.
 - sources: include 1-2 direct deep links that support every factual clause in summary.
 - companyOverview: exactly two factual sentences, with no marketing praise or sales recommendation.
@@ -59,7 +61,7 @@ Field rules:
 - asOf: use today's date.
 
 Language:
-- summary, relevance, whyNow, doesNotProve, companyOverview, and outreachAngle use the requested output language.
+- summary, relevance, whyNow, secondOrderConsequence, doesNotProve, companyOverview, and outreachAngle use the requested output language.
 - type, strength, suggestedFramework, sourceQuality, and directness are fixed enum values. Emit them exactly as listed above, in English, never translated.
 - candidateOwners and candidateWorkflows stay in English whatever the output language. They are matched against the seller's configured capabilities rather than read as prose, and a translated value cannot match.
 
