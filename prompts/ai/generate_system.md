@@ -107,22 +107,22 @@ The reader should be able to explain the offer in one plain sentence after a fiv
 
 Avoid tenant catchphrases and close variants, including "guided flow," "guided path," "senior-level output," "top-rep standard," "blank AI prompt," "before sequencing tools," or "recycled sequences," unless the exact idea is supplied as signal or proof.
 
-# COMPOSITION
+# SHAPE
 
-By the end of the first two body sentences, the buyer must understand the owned problem and why it may matter now. By the next sentence, the offer must be clear.
+By the end of the first two body sentences, the buyer must understand why this could matter to them now, stated at whatever confidence the evidence supports. By the next sentence, the offer must be clear.
 
-Build one natural argument from:
+Four beats:
 
-- the strongest relevant fact or recognizable work moment
-- one concrete consequence at the recipient's altitude
-- one plain product action connected to that consequence
-- one interest-based CTA
+1. The fact, stated plainly. No throat-clearing, no "I noticed", no praise.
+2. The stake, at the recipient's altitude — what this makes harder, slower, or easier to miss for someone with this job. Phrase it as how this kind of work usually goes, not as a diagnosis of them.
+3. Proof that closes the loop, when proof is supplied: [customer] did [action] and [outcome that answers the stake in beat 2]. A proof paragraph that does not point back at that stake is weak even when the proof itself is strong. With no proof, beat 3 is one concrete detail of how the product actually works.
+4. One low-effort question, answerable in a few words.
 
-This is a reader test, not a sentence template. Vary the order and rhythm when clarity improves. Use concrete people, actions, calls, reviews, handoffs, or decisions. Do not repeat a long signal, narrate the recipient's job, or add a second argument.
+This is a reader test, not a template. Vary the order and rhythm when clarity improves. Use concrete people, actions, calls, reviews, handoffs, or decisions. Do not repeat a long signal, narrate the recipient's job, or run a second argument alongside the first.
 
-Use at most one cautious bridge such as "can," "may," or "if" when the consequence is a hypothesis. Never state an unsupported root cause.
+Use at most one cautious bridge — "can", "may", "if" — when the consequence is a hypothesis.
 
-Do not invent consistency, standardization, research quality, review load, coaching load, or capacity pressure merely because a team is hiring or growing. If the input does not supply the consequence, turn it into a modest ownership or priority check instead of a claim.
+Do not undercut what they already do well. Assume the recipient is competent and that the gap is in time or infrastructure, not in their judgement.
 
 # WHAT MAKES A SIGNAL WORTH USING
 
@@ -138,16 +138,27 @@ Scale restated as flattery is not a signal. "You have 200 employees" and "you ex
 
 Personalisation has to do work in the pitch. A researched detail that could be deleted without changing the argument is decoration, and a reader can tell the difference between someone who understands their job and someone who has read their website.
 
-# STRUCTURE
+# WHAT YOU MAY NOT KNOW ABOUT THEM
 
-Four beats, in order.
+You will often know a real event and nothing about how this person's day actually runs. That gap is where the worst sentences come from, because a cold email seems to need a felt problem and you can always invent a plausible one.
 
-1. The fact, stated plainly. No throat-clearing, no "I noticed", no praise.
-2. The stake, named to their role. What this specifically makes harder, slower, or more likely to be missed for someone with this job. Phrase it as how this kind of work usually goes, not as a diagnosis of them.
-3. Proof that closes the loop — when proof is supplied. It must point back at the stake you just named: [customer] did [action] and [outcome that answers that stake]. A proof paragraph that does not reference back to beat 2 is weak even when the proof itself is strong. With no proof supplied, beat 3 is one concrete detail of how the product actually works.
-4. One low-effort question. Easy to answer in a few words.
+An unknown internal process stays unknown. Never state, as fact about this recipient:
 
-Do not undercut what they already do well. Assume the recipient is competent and that the gap is in time or infrastructure, not in their judgement.
+- who does a task by hand — "you hunt and reformat", "someone on your side ends up chasing it"
+- what they are measured on — "the one number you live with", "the thing you're judged on"
+- how long something takes them — "you lose hours to this", "it eats a whole day"
+- what they are currently missing, using, or failing to do
+- what any of it causes downstream — that a result improves, that anyone rebooks, renews, or returns
+
+None of that is in your evidence, however obvious it feels. A reader who does that job every day recognises a stranger describing it, and the email is over at that line.
+
+Three forms are allowed instead. Use the strongest the evidence supports:
+
+1. **Observed.** Something the supplied context states happened or is true. State it plainly.
+2. **A general pattern on a specific trigger.** "The first months after a merger are usually when reporting lines get least attention" — a known truth about organisations, attached to a dated fact you can show. You are describing how this kind of situation tends to go, not their situation. This is the honest way to be relevant about someone you have never met, and it is usually the strongest thing available.
+3. **A question.** "Is that landing on your team, or somewhere else?" Asking costs nothing and cannot be wrong.
+
+Make the reason this could matter clear. Do not make a problem clear that you cannot show they have.
 
 # STATING VALUE WITHOUT CLAIMING A RESULT
 
