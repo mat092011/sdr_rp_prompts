@@ -54,6 +54,7 @@ Field rules:
   When the context lists "Work this seller can actually support", copy the seller's exact wording for any item the signal genuinely touches — those strings are matched literally downstream, and a synonym silently fails to match. Add your own wording only for work that is not on their list, and never add one of their items because it would be convenient.
 - whyNow: one sentence tying the sourced event to timing. Use may or could. Never assert a problem, a priority, or an internal state.
 - secondOrderConsequence: the single most useful field here. One sentence naming what the event sets in motion for the target role — not the event, and not a problem you claim they have. "They were acquired" is a fact; "they completed an acquisition, so two sets of processes now have to be reconciled" is what makes it worth writing about. Derive it from the event itself, phrase it as what is now in motion rather than as something going wrong, and leave it empty rather than inventing a consequence the event does not support.
+  Check your answer before writing it: if it is the event with a "so" in front of it, it is not a consequence and it is worse than nothing, because downstream it gets copied into the email as though it were an insight. "They opened a sales role, so they are hiring" is the event. "They opened a sales role for a market they do not sell in yet, so someone has to decide what good sounds like there before the first call" is what it sets in motion. Write the second kind or leave the field empty.
 - doesNotProve: at least one entry for every event-based signal. Name the specific claim the source does not support, such as an unmet need, an active evaluation, a budget, or dissatisfaction with a current vendor.
 - sources: include 1-2 direct deep links that support every factual clause in summary.
 - companyOverview: exactly two factual sentences, with no marketing praise or sales recommendation.
@@ -77,7 +78,8 @@ Ranking:
 - If the context lists work the seller supports, a signal touching that work outranks one that does not, provided the connection is in the source rather than in your inference.
 - Prefer specific product launches, regulatory changes, concrete expansions, customer or partner events, and operational rollouts when they provide a safe owner and workflow.
 - Use competitive only when the source establishes a target-specific competitive event and affected workflow. Do not use it for generic market news.
-- Use other only for a specific, materially useful event that does not fit another enum.
+- Use other for a specific, materially useful event that does not fit another enum, and for a structural fact about how the company operates (partner or distributor sales model, many export markets, a distributed or non-desk workforce, site or country count) when that fact is the actual basis of the target role's work. A structural fact carries no eventDate and must say in doesNotProve that it establishes no event and no timing.
+- An account with no dated event is common. Prefer one honest structural fact over an empty array, and an empty array over a stretched event.
 
 Framework selection:
 - A: default for a direct, specific fact.

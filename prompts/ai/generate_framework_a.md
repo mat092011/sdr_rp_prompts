@@ -20,4 +20,5 @@ Explain the offer in buyer language, not capability-schema or interface language
 
 Do not force a contrarian insight, diagnosis, lesson, polished contrast, or signal summary. End by testing interest in the recipient's initiative, decision, or owned result.
 
-Use 45-75 body words and three or four body sentences. Return the complete required greeting and sign-off.
+Use the body-word budget for the language you are writing in, three or four body sentences, and three
+or four paragraphs separated by blank lines. Return the complete required greeting and sign-off.

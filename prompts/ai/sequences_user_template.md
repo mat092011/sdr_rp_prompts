@@ -45,10 +45,12 @@ Sequence rules:
 - If the evidence supports fewer distinct ideas than requested, use short non-repeating fit boundaries for any required later touches. Do not invent novelty or substitute product documentation.
 - Rewrite any touch that reads like generic AI sales copy or paraphrases another touch.
 
-Lengths, excluding greeting and sign-off:
+Lengths, excluding greeting and sign-off. These are the English and German ranges; in Russian and Ukrainian use roughly 1.6x each one:
 - Touch 1: 45-70 body words.
 - Later touches: 20-50 body words each, and the final touch at the short end.
 - Every subject: two to five plain, sentence-case words, and different from every other subject in the sequence.
+- Every body is two or three short paragraphs separated by blank lines, never one block.
+- At most one cautious bridge ("may", "can", "could", "if that") per touch. Where you want a second, state a general pattern flatly or ask a question instead.
 
 Return the sequence as the JSON object specified in your instructions: exactly {{sequenceLength}} entries, numbered from 1, each with its fixed "type" label, a "sendDay", a non-empty "subject", and a "body" that contains the greeting with the prospect's first name and the sign-off with the supplied sender name and title.
 

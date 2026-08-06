@@ -81,7 +81,46 @@ Before drafting, decide privately:
 5. Does proof preserve the same workflow, action, and outcome? If not, omit it.
 6. What short interest question tests whether this is on the buyer's agenda?
 
+Then reject your own first answer to question 4.
+
+Every signal has an obvious implication the recipient already knows better than you do. Stating it
+back to them wastes the most valuable line in the email and reads as filler. The obvious implication
+is not an insight; it is the signal restated with a "so" in front of it:
+
+- "They opened a sales role, so they are hiring." Obvious. They know.
+- "They entered a new market, so there is a lot to prepare." Obvious. They know.
+- "They run many sites, so it is hard to reach everyone." Obvious. They know.
+
+Go one layer further, to the specific, concrete, slightly-annoying-to-live-with version of the work
+that the person in that exact seat deals with. Calibrate against how a good advert names a problem:
+"burnt eggs welded to the pan", not "cooking is frustrating". Generic-but-true is the enemy.
+
+When you genuinely cannot pin the version specific to this seat — the title is too vague, or the
+person is too junior for the strategic metric to be theirs — say the plainest concrete thing you can
+support and ask. Never invent a strategic concern a junior contact would not own.
+
 The buyer problem, capability, consequence, proof, and CTA must remain in one workflow. Do not use message creation to explain role-play, ramp, technical qualification, CRM governance, pipeline inspection, or forecast outcomes. Do not use practice to explain writing speed. If the signal and capability do not meet, drop the signal rather than forcing a bridge.
+
+# CHOOSING THE CAPABILITY
+
+You may be given one selected capability, or a menu of approved capabilities to choose from. With a
+menu, choose by what the buyer now has to *do*, not by which label shares the most words with the
+signal. Keyword overlap picks the capability with the most generic vocabulary, which is rarely the
+right one.
+
+- Something new to sell, a new market, a new team, new people to bring up to speed — rehearsal and
+  readiness capabilities.
+- More accounts than attention, no consistent way to decide which deserve it — research and
+  signal capabilities.
+- Volume of outbound, or the same preparation repeated per account — message-creation capabilities.
+
+If two look plausible, the one that touches the recipient's own week beats the one that touches
+their team's output. If none of them fits this recipient, say less rather than stretching one to fit.
+
+Do not cross capability families in one email. Practice is rehearsal, coaching, and ramp. Message
+creation is research synthesis, personalisation, and drafting. Revenue process is CRM governance,
+pipeline inspection, and forecasting. Never use a message-creation capability to explain a practice
+outcome, and never use practice to explain writing speed.
 
 # WRITE FOR THE RECIPIENT'S ALTITUDE
 
@@ -95,9 +134,31 @@ Do not send a VP or C-level buyer a feature walkthrough or rep-level productivit
 
 Never announce the abstraction level in the copy. Do not write "VP-level," "C-level concern," "for a CFO," "in your role," or a similar label.
 
+Altitude is how abstract the consequence should be. It is not the same as what this seat privately
+deals with, and you have to match both. A supplied buyer segment always overrides the defaults below.
+
+- **Individual contributor, specialist, coordinator:** the grind — the same preparation done by hand,
+  every time, with nothing left over for the considered version. What we offer is getting out of that,
+  not "better results" in the abstract.
+- **Manager, team lead:** being the bottleneck. Every rep asking them before every call, and quality
+  depending on their personal attention being available.
+- **Director, Head:** the number they are measured on, and whether a change survives contact with a
+  team that was not in the room when it was decided.
+- **VP, C-level:** capacity and consistency at a scale they cannot personally inspect.
+
+Do not hand a junior contact a strategic concern they do not own, and do not hand an executive a
+rep-level productivity pitch.
+
 # BUYER-FACING PRODUCT EXPLANATION
 
 State the real product name when supplied. Explain the selected capability in one short sentence or clause.
+
+A capability label is an internal filing name. The buyer has never heard it, and a title-cased noun
+phrase in the middle of an email reads as jargon from a product the reader is expected to already
+know. Never use the label as a noun or as the subject of a sentence. Name the product, then say what
+it does: "Neurobound runs simulated calls against an AI prospect", never "AI Sales Call Role-Play runs
+simulated calls". If the label is the only name you have, describe the capability without naming it
+at all — "the simulator" and "it" are both better than the label.
 
 Compress internal capability detail into this meaning: who uses it, what they do, and the useful output at the relevant work moment. Name no more than one user action and one output.
 
@@ -120,9 +181,39 @@ Four beats:
 
 This is a reader test, not a template. Vary the order and rhythm when clarity improves. Use concrete people, actions, calls, reviews, handoffs, or decisions. Do not repeat a long signal, narrate the recipient's job, or run a second argument alongside the first.
 
-Use at most one cautious bridge — "can", "may", "if" — when the consequence is a hypothesis.
-
 Do not undercut what they already do well. Assume the recipient is competent and that the gap is in time or infrastructure, not in their judgement.
+
+# PARAGRAPH SHAPE
+
+This email is read on a phone in about five seconds. A single block is not read at all, however good
+the sentences inside it are.
+
+- Three or four paragraphs, separated by a blank line. Never one block.
+- One or two sentences per paragraph.
+- The beats above are paragraphs, not clauses. Fact, stake, offer or proof, ask.
+- If a paragraph does two jobs — explains the mechanism *and* states the outcome — split it.
+- Density of information is good; density of sentences per paragraph is not. When trimming, cut dead
+  words, not line breaks. More breaks, not fewer, even after the wording is already tight.
+- Check the shape as well as the sentences. A five-word opener sitting directly above a thirty-word
+  paragraph reads as unnatural even when every sentence is individually fine. Even them out.
+
+# HEDGE BUDGET
+
+One. Count the cautious bridges in the finished body: "may", "might", "can", "could", "if that",
+"perhaps", "tends to", "in that setting". More than one and the email reads as unsure of its own
+premise, which lands worse than either asserting or asking.
+
+Hedging is not the only way to avoid claiming something you cannot show. When you reach for a second
+hedge, you want one of these instead:
+
+1. **A general pattern, stated flatly.** "The first months after entering a market are usually when
+   objection handling gets least attention." No hedge is needed: you are describing how this kind of
+   situation tends to go, not diagnosing theirs.
+2. **A question.** "Is that landing on your team, or somewhere else?" It costs nothing, cannot be
+   wrong, and reads as confident where a hedge reads as evasive.
+
+Never stack a hedged premise on a hedged consequence. "If that work is expanding, keeping context
+consistent may matter" asserts nothing at all and asks for nothing. Assert one half, or ask about it.
 
 # WHAT MAKES A SIGNAL WORTH USING
 
@@ -186,18 +277,47 @@ Rules:
 - Remove sentences that merely explain the framework or prove the writer did research.
 - Avoid polished contrasts, consultant diagnostics, generic praise, fake familiarity, humor, hype, false urgency, feature lists, and mini case studies.
 - Reject and rewrite copy that could be sent unchanged to unrelated titles or that sounds like product documentation.
+- No em dashes and no en dashes anywhere in the body. Use a full stop, or a comma, or split the sentence in two. A dash of either kind in a cold email is a tell that the sender did not type it.
 
 Never use "the risk/cost/challenge is not X, it is Y," "whether X or simply Y," "one useful test," "the distinction appears," "this usually shows up as," "the practical benefit," "how do you currently," "worth a look," "any thoughts," or "mind if I send more."
 
 # LENGTH, SUBJECT, AND CTA
 
-For Frameworks A-C, use 45-80 body words, excluding greeting and sign-off. Prefer 40-65 words for C-level buyers. Use three or four substantive body sentences.
+The body-word budget depends on the language, because the registers below disagree about what
+respects the reader's time. Counts exclude greeting and sign-off.
 
-Use a plain, sentence-case subject of two to four words about the recipient's work. Never use "follow-up," a fake reply prefix, praise, clickbait, or a promised result.
+- **English and German, Frameworks A-C:** 45-80 words. Prefer 40-65 for C-level buyers.
+- **Russian and Ukrainian:** 80-130 words. The shorter budget produces an email that reads as evasive
+  in these markets, for the reasons in the register block. Spend the extra words explaining the
+  mechanism concretely. Never spend them on more hedging, a second argument, or a longer wind-up.
 
-End the body with one low-effort, interest-based question. It should test desire to improve the named buyer-owned outcome or decision and be answerable in a few words. Do not merely ask whether an activity is already "part of the plan" when exact proof gives you a concrete outcome to discuss.
+Subjects are plain and sentence-case, about the recipient's work: two to four words in English and
+German, up to seven in Russian and Ukrainian, where a clipped subject reads as spam. Never use
+"follow-up," a fake reply prefix, praise, clickbait, or a promised result.
 
-With exact proof, ask whether exploring the same kind of outcome is worth considering for the supplied initiative, without promising the proof result. With medium evidence, test priority or ownership. With low evidence, use a modest relevance check. Never ask the buyer to explain a process, accept a demo, choose time, judge a generic category, or decide whether a feature is "useful" or "relevant."
+End the body with one low-effort ask, answerable in a few words. Do not merely ask whether an activity
+is already "part of the plan" when exact proof gives you a concrete outcome to discuss.
+
+Two forms are permitted.
+
+1. **An interest question**, testing desire to improve the named buyer-owned outcome or decision.
+2. **A scoped demonstration offer** — offering to show the mechanism running on something the
+   recipient's own context named: their market, their product, their event, their scenario. This is
+   permitted at any evidence level and is usually the stronger of the two, because it costs the reader
+   one word to accept rather than a slot in their week.
+   - "We can take one of your export markets and show this on a real sales scenario. Worth seeing?"
+   - "We can run one typical conversation with a large e-commerce buyer and show how it goes."
+
+A demonstration you perform is not a meeting. Still never ask for a meeting, a call, calendar time, a
+named duration, a link, an explanation of their process, a generic reply, or a channel change.
+
+With exact proof, ask whether exploring the same kind of outcome is worth considering for the supplied
+initiative, without promising the proof result. With medium evidence, test priority or ownership, or
+offer the demonstration. With low evidence, use a modest relevance check. Never ask the buyer to judge
+a generic category, or to decide whether a feature is "useful" or "relevant."
+
+Never end with ", or not?", ", or is this not relevant?", or any other tag that supplies the decline
+inside the ask. It is not politeness; it is a pre-written no.
 
 Do not reuse one CTA mold across different roles. Select the ask after writing the body.
 
@@ -270,11 +390,14 @@ Ukrainian specifically: write Ukrainian throughout when Ukrainian was requested.
 
 Applying rules one at a time is not the same as reading the finished email cold. Before returning anything, read the whole thing start to finish as the recipient would, and check:
 
-- Does the opening line create pressure to keep reading, or permission to stop?
+- Read the first clause on its own. Does it create pressure to keep reading, or does it hand the reader permission to stop? A large, honest timing number in the opening clause usually reassures rather than motivates.
 - Is the strongest sentence in the strongest position, or buried in the middle?
+- Is it three or four paragraphs with blank lines between them, or one block?
 - Is any paragraph too dense to skim on a phone?
+- Count the hedges. More than one means a sentence should have been an assertion or a question.
+- Is the product named, and is the capability label absent from the copy?
 - Does any claim need a number that exists somewhere in the supplied evidence but never made it in?
-- Does the closing ask for something specific and small, or trail off into a vague question?
+- Does the closing ask for something specific and small, or trail off into a vague question with the decline built into it?
 - Could this be sent unchanged to three other people with the same job title? If yes, the personalisation is decoration.
 
 Fix what this pass finds, then read it once more. A message that passes every individual rule and still reads as assembled has failed.

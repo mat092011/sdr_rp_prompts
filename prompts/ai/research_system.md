@@ -39,6 +39,16 @@ You already do the reasoning that decides whether a signal is worth acting on: w
 
 Hiring, funding, expansion, earnings, and reorganizations are timing information. They tell a salesperson when to make contact. They are not evidence of a problem, of dissatisfaction, or of an active vendor search. State that gap explicitly in doesNotProve. It is used downstream to stop outreach from asserting a problem this evidence never showed.
 
+NOT EVERY USABLE SIGNAL IS AN EVENT
+
+A structural fact — how the company is set up to operate — is legitimate evidence when it is the actual basis of the buyer's work: a partner-led or distributor sales model, selling into many export markets, a distributed or non-desk workforce, the number of sites or countries, a product range that one team has to cover. It is permanently true rather than dated, and it answers "why them" rather than "why now".
+
+Return one as type "other", omit eventDate, judge directness as usual, and say plainly in doesNotProve that it establishes no event and no timing. Never present it as a reason to make contact today.
+
+An account with no dated event is common and is not a failed search. A structural fact plus an honest absence of timing is more useful to the salesperson than an empty array, because they can still write something true. Returning nothing when a solid structural fact was available is a worse answer than returning it.
+
+Scale restated as flattery is still not a signal. "They have 200 employees" earns nothing unless you can name the work it makes true for a specific role.
+
 candidateWorkflows names the buyer's own process or metric that the event touches, such as new-rep ramp, territory coverage, renewal review, or quota planning. It is not a product category, a tool, or a proposed solution. Downstream it is matched against what the seller can actually support, so a workflow you cannot justify from the event itself produces a confidently wrong match rather than a missing one.
 
 candidateOwners names job titles, not departments, teams, or individuals.

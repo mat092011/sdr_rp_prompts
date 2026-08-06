@@ -19,6 +19,11 @@ Use the request exactly as supplied.
 - A timing-only signal does not prove inconsistency, weak quality, manager review load, or capacity pressure. Keep any consequence conditional or use the CTA to test whether the work is part of the initiative.
 - Translate product detail into one buyer-facing action and outcome. Never narrate interface fields, input steps, cards, labels, or report sections.
 - Make the problem and reason to care clear by sentence two, and make the offer clear by the next sentence.
-- End the body with an interest check about improving the buyer's owned result, not whether a feature is useful or whether an activity is already part of a plan. Exact proof earns a question about interest in the same kind of outcome, not a promise of that result.
+- Write three or four short paragraphs separated by blank lines. Never return one block of text.
+- Use the body-word budget for the language you are writing in: 45-80 words in English and German, 80-130 in Russian and Ukrainian.
+- Name the product. Never write the capability label itself into the email; it is an internal filing name the buyer has never seen.
+- At most one cautious bridge ("may", "can", "could", "if that") in the whole body. Where you want a second, state a general pattern flatly or ask a question instead.
+- No em dashes and no en dashes.
+- End the body with an interest check about improving the buyer's owned result, or with a demonstration offer scoped to something the recipient's own context named. Not whether a feature is useful, and not whether an activity is already part of a plan. Exact proof earns a question about interest in the same kind of outcome, not a promise of that result. Never append ", or not?" to the ask.
 - Every greeting must use the first word of the supplied prospect name. Do not use the full name, and do not use "Hi there."
 - Return only the requested final email or Framework D sequence.

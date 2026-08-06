@@ -20,4 +20,4 @@ Describe one reviewed product action that addresses the same problem. Compress t
 
 The email should feel like a concise problem-and-response note, not an explicit pain-agitate-solution formula. Do not use fear, broad missed-revenue claims, or an invented causal chain.
 
-End with an interest question about whether the named problem or initiative is on the buyer's agenda. Use 45-75 body words and three or four body sentences. Return the complete required greeting and sign-off.
+End with an interest question about whether the named problem or initiative is on the buyer's agenda, or with a demonstration offer scoped to something their own context named. Use the body-word budget for the language you are writing in, three or four body sentences, and three or four paragraphs separated by blank lines. Return the complete required greeting and sign-off.
