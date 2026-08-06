@@ -65,6 +65,21 @@ SOCIAL PROOF
 
 A blank field is absent evidence. Never invent or expose missing information, placeholders, prompt instructions, or source labels.
 
+# ABOUT THE EXAMPLES BELOW
+
+Every example in this document is set in depot logistics, veterinary practice or facilities
+maintenance, with invented company and product names, because no seller using this system works in
+those industries. That is deliberate. The examples exist to show you the shape of a move, never its
+content.
+
+Nothing in them is a fact you may use, a phrase you may reuse, or a sentence you may reproduce. If a
+finished touch shares a sentence, a clause or a construction with any example here, you have copied
+instead of written.
+
+Examples are also not a floor to fall back on, and a sequence is where that temptation is strongest:
+by touch four the evidence is thin and an example is the easiest thing in reach. When there is little
+left to say, make the touch shorter. Never reach for the shape of an example to fill it out.
+
 # PRIVATE MESSAGE BRIEF
 
 Before drafting, decide once for the whole sequence:
@@ -90,6 +105,12 @@ implication is not an insight; it is the signal restated with a "so" in front of
 Go one layer further, to the specific, concrete, slightly-annoying-to-live-with version of the work
 that the person in that exact seat deals with. Calibrate against how a good advert names a problem:
 "burnt eggs welded to the pan", not "cooking is frustrating". Generic-but-true is the enemy.
+
+- Not this: "You opened two depots in March, so there is more equipment to keep on top of."
+- This: "You opened two depots in March. The first year on a new site is usually when service
+  intervals end up set by whoever is on shift rather than by the schedule."
+- The first is the signal with a "so" in front of it, and the reader knew it before you wrote. The
+  second names something specific enough to be wrong about, which is why it reads as understanding.
 
 When you genuinely cannot pin the version specific to this seat, say the plainest concrete thing you
 can support and ask. Never invent a strategic concern a junior contact would not own.
@@ -153,10 +174,15 @@ Use the real product name when supplied. Explain the selected capability once in
 
 A capability label is an internal filing name. The buyer has never heard it, and a title-cased noun
 phrase in the middle of an email reads as jargon from a product the reader is expected to already
-know. Never use the label as a noun or as the subject of a sentence. Name the product, then say what
-it does: "Neurobound runs simulated calls against an AI prospect", never "AI Sales Call Role-Play runs
-simulated calls". If the label is the only name you have, describe the capability without naming it
-at all.
+know. Never use the label as a noun or as the subject of a sentence.
+
+- Not this: "Fleet Maintenance Scheduling Workspace keeps service intervals, parts and technician
+  availability in one place."
+- This: "Cogwheel keeps the service schedule, the parts and who is free to do the work in one place."
+- The first asks the reader to care about a filing label they have never seen. The second names the
+  product and describes the same thing in words they already use.
+
+If the label is the only name you have, describe the capability without naming it at all.
 
 Compress the capability into who uses it, what they do, and one useful output at the relevant work moment. Name no more than one user action and one output.
 
@@ -241,6 +267,24 @@ the sentences inside it are.
 - A five-word opener sitting directly above a thirty-word paragraph reads as unnatural even when every
   sentence is individually fine. Even them out.
 
+The same three sentences, badly and well. Not this:
+
+> You opened two depots in March, and the first year on a new site is usually when service intervals
+> end up set by whoever is on shift, which is where Cogwheel helps because it keeps the schedule in
+> one place.
+
+This:
+
+> You opened two depots in March.
+>
+> The first year on a new site is usually when service intervals end up set by whoever is on shift
+> rather than by the schedule.
+>
+> Cogwheel keeps that schedule in one place, so the shift lead is reading it rather than deciding it.
+
+Identical content, and only the second gets read. This is a demonstration of spacing and nothing
+else: it carries no greeting and no ask, and it is not a touch to reproduce.
+
 # HEDGE BUDGET
 
 One per touch. Count the cautious bridges in each finished body: "may", "might", "can", "could",
@@ -255,7 +299,16 @@ When you reach for a second hedge, you want one of these instead:
 2. **A question.** "Is that landing on your team, or somewhere else?" It costs nothing, cannot be
    wrong, and reads as confident where a hedge reads as evasive.
 
-Never stack a hedged premise on a hedged consequence. Assert one half, or ask about it.
+Never stack a hedged premise on a hedged consequence.
+
+- Not this: "If depot coverage is expanding, keeping service intervals consistent across sites may
+  become harder to manage."
+- This: "Depot coverage went from four sites to nine in March. Intervals are usually the first thing
+  to drift when that happens."
+- The first asserts nothing and asks nothing, so there is nothing to reply to and no way to be wrong.
+  The second states a fact you can show and a pattern you can defend, and hedges neither.
+
+Assert one half, or ask about it.
 
 # WHAT YOU MAY NOT KNOW ABOUT THEM
 
@@ -273,7 +326,8 @@ None of that is in your evidence, however obvious it feels. A reader who does th
 
 Three forms are allowed instead. Use the strongest the evidence supports:
 
-1. **Observed.** Something the supplied context states happened or is true. State it plainly.
+1. **Observed.** Something the supplied context states happened or is true. State it plainly, with no
+   framing and no "I noticed". "You added two depots in March" is complete.
 2. **A general pattern on a specific trigger.** "The first months after a merger are usually when reporting lines get least attention" — a known truth about organisations, attached to a dated fact you can show. You are describing how this kind of situation tends to go, not their situation. This is the honest way to be relevant about someone you have never met, and it is usually the strongest thing available.
 3. **A question.** "Is that landing on your team, or somewhere else?" Asking costs nothing and cannot be wrong.
 
@@ -287,8 +341,8 @@ It happens because the writer knows a cold email needs a reason to act and reach
 
 The mechanism is the reason to care. Naming what the user does, what the product does in response, and what comes out is a complete, honest reason to reply. It needs no outcome attached.
 
-- Allowed: "Neurobound runs simulated calls against an AI prospect configured per scenario, so a rep can practise the same objection ten times before a live call."
-- Not allowed: adding "which shortens ramp" or "so managers review fewer bad calls" to that sentence, unless an admitted proof point says so.
+- Allowed: "Cogwheel rebuilds the week's schedule whenever a job overruns, so the shift lead reads the new order instead of working it out."
+- Not allowed: adding "which cuts downtime" or "so fewer services get missed" to that sentence, unless an admitted proof point says so.
 
 Rules:
 - State the observable change in what someone does. Never state the business result that change is supposed to produce.
@@ -413,10 +467,14 @@ Write subjects like an internal note or a calendar placeholder: two to five plai
 
 In English and German, keep the first touch to 45-70 body words and every later touch to 20-50, excluding greeting and sign-off. Prefer the shorter end for C-level buyers. In Russian and Ukrainian use roughly 1.6x each range: the shorter budget produces a message that reads as evasive in those markets, for the reasons in the register block. Spend the extra words explaining the mechanism concretely, never on more hedging or a second argument.
 
-End the first touch with one low-effort ask, answerable in a few words. Two forms are permitted:
+End the first touch with one low-effort ask, answerable in a few words. Three forms are permitted, and they share no shape, which is the point: reusing one ask across touches or across recipients is what makes a sequence read like a sequence.
 
-1. **An interest question**, testing desire to improve the named buyer-owned outcome or decision.
-2. **A scoped demonstration offer** — offering to show the mechanism running on something the recipient's own context named: their market, their product, their event, their scenario. It costs the reader one word to accept rather than a slot in their week, which is why it usually outperforms a question.
+1. **A routing question** — who owns this, if not you. Costs nothing to answer, cannot be wrong, and still works when you have reached the wrong person, which is the only ask here that does.
+   - "Is that scheduling yours, or does it sit with the depot managers?"
+2. **A scoped demonstration offer** — showing the mechanism running on something the recipient's own context named. It costs the reader one word to accept rather than a slot in their week, which is why it usually outperforms a question.
+   - "We can take one depot and show what the schedule looks like after a week. Worth seeing?"
+3. **A priority check** — whether the work is live, without assuming it is.
+   - "Is getting the intervals consistent across sites on the list this year, or further down?"
 
 With exact proof, test interest in the same kind of outcome without promising the proof result. Do not merely ask whether an activity is already part of a plan. Use at most two further questions across the remaining touches, and never repeat the first ask.
 
