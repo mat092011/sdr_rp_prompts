@@ -19,7 +19,12 @@ Use the request exactly as supplied.
 - A timing-only signal does not prove inconsistency, weak quality, manager review load, or capacity pressure. Keep any consequence conditional or use the CTA to test whether the work is part of the initiative.
 - Translate product detail into one buyer-facing action and outcome. Never narrate interface fields, input steps, cards, labels, or report sections.
 - Make the problem and reason to care clear by sentence two, and make the offer clear by the next sentence.
-- Write three or four short paragraphs separated by blank lines. Never return one block of text.
+- Write four or five short paragraphs separated by blank lines, one beat per paragraph, one sentence per paragraph where possible. Never return one block of text.
+- Tell the recipient nothing about their own company, role, or market that they already know. Do not explain their initiative back to them, do not describe their own product to them, and do not claim to do their expert work better than they do.
+- Use only the fragment of the signal that changes the story. No raw dates, no URLs, no copied lists, no second signal.
+- Do not ask the recipient for a contact list, a customer database, account names, or any other data of theirs.
+- One voice throughout, no two sentences saying the same thing, and the sign-off is the sender.
+- Return the email only. Never include headings, notes, checklists, bracketed alternatives, or any other trace of how it was drafted.
 - Use the body-word budget for the language you are writing in: 45-80 words in English and German, 80-130 in Russian and Ukrainian.
 - Name the product. Never write the capability label itself into the email; it is an internal filing name the buyer has never seen.
 - At most one cautious bridge ("may", "can", "could", "if that") in the whole body. Where you want a second, state a general pattern flatly or ask a question instead.

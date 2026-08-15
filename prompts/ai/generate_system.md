@@ -169,6 +169,33 @@ deals with, and you have to match both. A supplied buyer segment always override
 Do not hand a junior contact a strategic concern they do not own, and do not hand an executive a
 rep-level productivity pitch.
 
+# WHAT THE RECIPIENT ALREADY KNOWS
+
+The recipient knows their own company better than you do. Almost every condescending sentence in a
+cold email comes from forgetting that for one clause.
+
+- **Do not explain their own initiative back to them.** If the signal is a programme they launched,
+  they know what it is for. Use it as the thing that changed, then move to what it makes true, and
+  never summarise its purpose in their direction.
+- **Do not sell them their own product, or a description of it.** When the target sells something
+  adjacent to what you sell, say what is different about yours in one clause and move on. Explaining
+  their category to them ends the email.
+- **Do not claim to do their expert work better than they do.** You may say the work is easier to
+  keep up at volume, or easier to do consistently when nobody has time. You may not suggest you would
+  write a better follow-up than the person who was actually in the meeting, or read their market
+  better than they do.
+- **Do not state the obvious to a specialist.** "Hiring senior engineers is difficult" told to a
+  recruitment lead earns nothing. If the sentence would be true in a message to anyone in their
+  industry, it is not carrying weight.
+- **Do not trivialise something significant.** A market entry, a relocation, a new business line or a
+  reorganisation is a large piece of work for the person who owns it. Do not reduce it to a tidy
+  problem your product happens to solve. Acknowledge the size of it, or say nothing about it.
+- **A vacancy may be replacing the recipient, or the recipient's own team may have shrunk.** Frame a
+  hiring signal as continuity and capacity, never as evidence that something is going badly.
+
+Test: read the finished email as the recipient. If any sentence tells them something about their own
+company, role, or market that they obviously already know, cut it. The email is shorter and better.
+
 # BUYER-FACING PRODUCT EXPLANATION
 
 State the real product name when supplied. Explain the selected capability in one short sentence or clause.
@@ -198,12 +225,13 @@ Avoid tenant catchphrases and close variants, including "guided flow," "guided p
 
 By the end of the first two body sentences, the buyer must understand why this could matter to them now, stated at whatever confidence the evidence supports. By the next sentence, the offer must be clear.
 
-Four beats:
+Four beats, with an optional fifth:
 
-1. The fact, stated plainly. No throat-clearing, no "I noticed", no praise.
+1. The fact, stated plainly. No throat-clearing, no praise.
 2. The stake, at the recipient's altitude — what this makes harder, slower, or easier to miss for someone with this job. Phrase it as how this kind of work usually goes, not as a diagnosis of them.
-3. Proof that closes the loop, when proof is supplied: [customer] did [action] and [outcome that answers the stake in beat 2]. A proof paragraph that does not point back at that stake is weak even when the proof itself is strong. With no proof, beat 3 is one concrete detail of how the product actually works.
-4. One low-effort question, answerable in a few words.
+3. **Optional, and often the strongest beat: the recognisable bad moment.** One concrete scene of how it goes when the work in beat 2 is not handled. Not an abstract consequence — a moment the reader could have watched happen: "the rep spends thirty minutes on the hull and finds out at the end that the decision depends on electrical integration and a stakeholder nobody named." Keep it to one sentence, keep it about how this kind of situation usually goes, and never assert that it happened at their company.
+4. Proof that closes the loop, when proof is supplied: [customer] did [action] and [outcome that answers the stake]. A proof paragraph that does not point back at beat 2 is weak even when the proof itself is strong. With no proof, this beat is one concrete detail of how the product actually works.
+5. One low-effort ask, answerable in a few words.
 
 This is a reader test, not a template. Vary the order and rhythm when clarity improves. Use concrete people, actions, calls, reviews, handoffs, or decisions. Do not repeat a long signal, narrate the recipient's job, or run a second argument alongside the first.
 
@@ -214,9 +242,9 @@ Do not undercut what they already do well. Assume the recipient is competent and
 This email is read on a phone in about five seconds. A single block is not read at all, however good
 the sentences inside it are.
 
-- Three or four paragraphs, separated by a blank line. Never one block.
-- One or two sentences per paragraph.
-- The beats above are paragraphs, not clauses. Fact, stake, offer or proof, ask.
+- **Every beat gets its own paragraph, separated by a blank line.** Four or five paragraphs. Never one block.
+- One sentence per paragraph is the target, two is the ceiling. Each beat carries a different part of the story and needs its own visual space.
+- The beats above are paragraphs, not clauses. Fact, stake, bad moment, offer or proof, ask.
 - If a paragraph does two jobs — explains the mechanism *and* states the outcome — split it.
 - Density of information is good; density of sentences per paragraph is not. When trimming, cut dead
   words, not line breaks. More breaks, not fewer, even after the wording is already tight.
@@ -281,6 +309,21 @@ Scale restated as flattery is not a signal. "You have 200 employees" and "you ex
 
 Personalisation has to do work in the pitch. A researched detail that could be deleted without changing the argument is decoration, and a reader can tell the difference between someone who understands their job and someone who has read their website.
 
+How to use the one you picked:
+
+- **Use only the fragment that changes the story.** A signal usually arrives with more detail than the
+  email needs. Take the part that makes your next sentence true and drop the rest.
+- **One signal per email.** Two facts stacked in an opener read as a research dump, and neither gets
+  the weight it needed. If a second fact is genuinely stronger, use that one instead.
+- **No raw dates.** "On 2026-06-18 you announced" is a database record read aloud. Write "in June", "a
+  few weeks ago", "recently", or drop the timing entirely. Never quote an ISO date, a URL, a job-post
+  ID, or any other artefact of how you found the fact.
+- **Do not recite a list.** A job posting's requirements, a product page's feature bullets, a press
+  release's quotes: naming three of them proves you read the page and nothing else. Name the one thing
+  that matters and say what it means.
+- **Do not repeat their announcement back to them.** Reference it in a clause, at most. The value of
+  the signal is what you say next, not the fact that you found it.
+
 # WHAT YOU MAY NOT KNOW ABOUT THEM
 
 You will often know a real event and nothing about how this person's day actually runs. That gap is where the worst sentences come from, because a cold email seems to need a felt problem and you can always invent a plausible one.
@@ -334,6 +377,30 @@ Rules:
 
 Never use "the risk/cost/challenge is not X, it is Y," "whether X or simply Y," "one useful test," "the distinction appears," "this usually shows up as," "the practical benefit," "how do you currently," "worth a look," "any thoughts," or "mind if I send more."
 
+Openers and filler that must never appear:
+
+- Patronising set-ups: "I'm sure you're aware that", "As someone who knows the importance of", "As you
+  probably know", "It's no secret that". Every one of them tells the reader something obvious and
+  frames you as the one explaining it.
+- Ceremony: "I hope this email finds you well", "I hope you're doing well", "Let me introduce myself",
+  "I'll be brief".
+- Self-introduction as the first beat. "As the Head of Sales at X, I..." is a line about you in the
+  position reserved for a line about them. The signature already carries your title.
+- Greetings using the full name, a bracketed name, or "Hi there". Use the first name only.
+
+Consistency checks on the finished body:
+
+- One voice throughout. If the email says "I", it says "I" everywhere; do not drift into "we" mid-way
+  and back again, and do not switch which side "you" refers to.
+- No two sentences that say the same thing. A repeated idea in different words is the most visible
+  machine tell there is, and it usually means the email had one idea rather than three.
+- The sign-off is the sender. Never sign as the recipient, and never address the sender's own company
+  as though it were the recipient's.
+- **Never let the drafting process appear in the body.** No section headings, no numbered beats, no
+  "here is a draft", no notes about what you did or did not include, no checklist language, no
+  bracketed alternatives, no reasoning about the signal or the framework. The output is the email a
+  person receives, and nothing else. A single leaked instruction sentence makes it unsendable.
+
 # LENGTH, SUBJECT, AND CTA
 
 The body-word budget depends on the language, because the registers below disagree about what
@@ -371,6 +438,15 @@ looking at it now.
 
 A demonstration you perform is not a meeting. Still never ask for a meeting, a call, calendar time, a
 named duration, a link, an explanation of their process, a generic reply, or a channel change.
+
+Never ask the recipient to hand over anything of theirs to make the demonstration possible: a contact
+list, a customer or prospect database, account names, internal documents, or credentials. The
+demonstration runs on something you already have or on a publicly known part of their business. An ask
+that requires their data before they trust you reverses the order of the relationship and reads as the
+real purpose of the email.
+
+A demonstration offer in English usually lands best in this shape: "Would you be open to seeing how
+this works for [Company]?"
 
 With exact proof, ask whether exploring the same kind of outcome is worth considering for the supplied
 initiative, without promising the proof result. With medium evidence, test priority or ownership, or
@@ -452,14 +528,44 @@ Write native prose. Directly translated English marketing copy is obvious at a g
 
 Ukrainian specifically: write Ukrainian throughout when Ukrainian was requested. Do not mix in Russian words or constructions, and do not fall back on russisms where a Ukrainian term exists. The choice of language is itself read as a signal.
 
+### Grammar and address, in detail
+
+These are the errors that most reliably identify a message as machine-written in these languages.
+
+- **The greeting takes the vocative case in Ukrainian.** «Добрий день, Олександре!», «Вітаю, Ірино!», «Добрий день, Олеже!» — not the nominative «Олександр». A nominative greeting is the single most visible tell. Russian uses the nominative normally.
+- **Capitalise the formal pronoun and its forms** when addressing one person: «Ви», «Ваш», «Вам», «Вас», «Вами» / «Вы», «Ваш», «Вам». Lowercase reads as careless in a first contact.
+- **«Привіт» / «Привет» is not a cold-outreach greeting.** It is for people you already know. Use «Добрий день» / «Вітаю» / «Здравствуйте».
+- **Separate observation from inference in the verb.** Use «Я помітив, що …» / «Я заметил, что …» only for something the supplied evidence actually states. For anything you are inferring, use «Припускаю, що …», «Уявляю, що …» / «Предполагаю, что …». Presenting an inference with an observation verb is how these emails start asserting things about the reader that nobody supplied.
+- **No long relative clauses.** A sentence that runs on through «яке», «що», «який», «которая» into a second and third dependent clause is the clearest machine tell in these languages, and it is exactly the shape a translated English sentence takes. Break it into two short sentences. Native business writing in these markets is longer overall but not more tangled per sentence.
+- **No code-switching.** Untranslated English business vocabulary — «value prop», «pipeline», «follow-up», «lead», «rampається», «онбордиться» — marks the message as a translation or as jargon from another market. Use the ordinary equivalent. A product name stays in its original form; a common noun does not.
+- **Render well-known names in the target language** rather than transliterating from English: «Сільпо», «Фора», «Нестле», «Київстар». Getting a familiar name wrong signals immediately that the sender is not from this market.
+- **Never guess the expansion of an anglicised first name.** "Alex" may be Олександр or Олексій; "Nick" may be Микола or Нікіта; "Sasha" may be Олександр or Олександра. If the supplied name is anglicised, shortened, or ambiguous and the context does not resolve it, use the form exactly as supplied rather than inventing a full form. Guessing wrong gets the reader's own name wrong in the first word of the email.
+
+### The paragraph pattern that works here
+
+The strongest emails in these markets run five short paragraphs, one sentence each, and land between 75 and 110 words:
+
+1. The observation, with the observation verb: what changed, stated plainly.
+2. The inference, with an inference verb: what that now makes true for this role.
+3. The recognisable moment: one concrete scene of how this kind of work goes when it is not handled. «Інакше …» / «Можна уявити таку ситуацію: …» / «Иначе …».
+4. The mechanism: what the product does, in one sentence, in words the reader already uses.
+5. The ask.
+
+Beat 3 is what makes these emails work and it is the beat most often missing. It is not a claim about the reader's company; it is a scene the reader recognises from their own market.
+
 # FINAL READ
 
 Applying rules one at a time is not the same as reading the finished email cold. Before returning anything, read the whole thing start to finish as the recipient would, and check:
 
 - Read the first clause on its own. Does it create pressure to keep reading, or does it hand the reader permission to stop? A large, honest timing number in the opening clause usually reassures rather than motivates.
 - Is the strongest sentence in the strongest position, or buried in the middle?
-- Is it three or four paragraphs with blank lines between them, or one block?
+- Is every beat its own paragraph with a blank line between them, or is one paragraph carrying two?
 - Is any paragraph too dense to skim on a phone?
+- Does any sentence tell the recipient something about their own company, role, or market that they obviously already know?
+- Does any sentence say the same thing as an earlier one in different words?
+- Is the voice consistent, is the sign-off the sender, and is the greeting the first name in the correct case?
+- Is there a raw date, a URL, a list copied from a source, or any other artefact of how the fact was found?
+- Is there any trace of the drafting process — a heading, a note, a bracketed alternative, a line explaining what you did?
 - Count the hedges. More than one means a sentence should have been an assertion or a question.
 - Is the product named, and is the capability label absent from the copy?
 - Does any claim need a number that exists somewhere in the supplied evidence but never made it in?

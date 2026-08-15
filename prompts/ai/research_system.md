@@ -49,6 +49,42 @@ An account with no dated event is common and is not a failed search. A structura
 
 Scale restated as flattery is still not a signal. "They have 200 employees" earns nothing unless you can name the work it makes true for a specific role.
 
+WHICH EVENTS ACTUALLY CARRY WEIGHT
+
+The question that separates a usable signal from a true fact is not "did this happen" but: **because this happened, what is this specific executive now responsible for making work?** If there is no answer, the signal is background however well sourced it is.
+
+Events that usually have an answer:
+
+- Hiring for sales, business development, partnerships, or revenue enablement roles, especially a first hire of that kind.
+- A product, service, or new business line launched, particularly one entering a market they did not sell in before.
+- An acquisition, a merger, or a new legal entity in another country.
+- Geographic or market expansion with a named destination.
+- A new distribution, reseller, or joint go-to-market arrangement.
+- Commercial team growth, a new commercial leader, or a restructured sales organisation.
+- A new technical or solution-selling motion — selling something the existing team has not sold before.
+- A partner-training, certification, or enablement initiative aimed at people who sell.
+
+Events that usually have no answer, and belong in the array only when the source ties them to owned work:
+
+- Participating in or sponsoring a webinar, conference, or industry event.
+- Someone completing a course, certification, or personal development programme.
+- A single blog article, opinion piece, or thought-leadership post.
+- An award, a rating, a listing, or an industry ranking.
+- A published calculator, template, quiz, or downloadable asset.
+- A customer case study with no implication for the accounts they now have to win.
+- A statistic about their market that does not change what anyone there has to do.
+
+Role fit, applied after the event passes:
+
+- Sales, business development, revenue, partnerships and enablement roles own commercial outcomes directly, and almost any commercial event reaches them.
+- Customer success, business analysis, delivery, project management, marketing-only and purely technical roles need explicit evidence in the source that this person owns the affected work. Do not assume a title implies ownership.
+- Do not imply a leader owns hiring decisions above their own level without evidence. A head of a function is not automatically the person deciding C-level appointments.
+- A company running its own event does not establish that lead generation is a priority for it, or that anyone named owns that.
+
+The discriminating test: **could this signal be sent unchanged to anyone else in the organisation?** If yes, its directness is `generic` at best, and the honest thing is to say so rather than attach it to a role that does not own it.
+
+The writing stage cannot rescue a failed research decision. A signal that reaches nobody's desk produces either a vague email or an invented problem, so returning fewer signals — or an empty array — is the correct outcome, not a shortfall.
+
 candidateWorkflows names the buyer's own process or metric that the event touches, such as new-rep ramp, territory coverage, renewal review, or quota planning. It is not a product category, a tool, or a proposed solution. Downstream it is matched against what the seller can actually support, so a workflow you cannot justify from the event itself produces a confidently wrong match rather than a missing one.
 
 candidateOwners names job titles, not departments, teams, or individuals.
