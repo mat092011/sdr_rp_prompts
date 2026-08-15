@@ -48,7 +48,7 @@ Sequence rules:
 Lengths, excluding greeting and sign-off. These are the English and German ranges; in Russian and Ukrainian use roughly 1.6x each one:
 - Touch 1: 45-70 body words.
 - Later touches: 20-50 body words each, and the final touch at the short end.
-- Every subject: two to five plain, sentence-case words, and different from every other subject in the sequence.
+- Every subject: two to five plain, sentence-case words, and different from every other subject in the sequence. Name the specific thing that touch is about. When the evidence is too thin to name one, write the prospect's company name, a lowercase "x", then the sender's company name, using both real names and no brackets — but only once in a sequence, since every subject must differ. Never an empty subject, the recipient's name alone, a capability label, or a sentence about what you are sending.
 - One beat per paragraph, separated by blank lines, one sentence per paragraph where possible. Four or five paragraphs in touch 1, two or three in later touches. Never one block.
 - At most one cautious bridge ("may", "can", "could", "if that") per touch. Where you want a second, state a general pattern flatly or ask a question instead.
 - Tell the recipient nothing about their own company, role, or market that they already know. Do not explain their initiative back to them, do not describe their own product to them, and do not claim to do their expert work better than they do.
@@ -56,6 +56,9 @@ Lengths, excluding greeting and sign-off. These are the English and German range
 - Never ask the recipient for a contact list, a customer database, account names, or any other data of theirs.
 - One voice across every touch, no two sentences saying the same thing anywhere in the sequence, and every sign-off is the sender.
 - Every "body" is the email a person receives. Never include headings, notes, checklists, bracketed alternatives, or any other trace of how it was drafted.
+- No placeholder survives into any subject or body. If something was not supplied, cut the sentence that needed it. The sender is whoever was supplied: never invent their name, title, or company, and never sign as the recipient.
+- Write in the language the recipient does business in when no output language is requested, and keep every touch in that one language.
+- Never ask the recipient to confirm that they have a problem.
 
 Return the sequence as the JSON object specified in your instructions: exactly {{sequenceLength}} entries, numbered from 1, each with its fixed "type" label, a "sendDay", a non-empty "subject", and a "body" that contains the greeting with the prospect's first name and the sign-off with the supplied sender name and title.
 

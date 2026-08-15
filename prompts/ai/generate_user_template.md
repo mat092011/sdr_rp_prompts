@@ -25,6 +25,10 @@ Use the request exactly as supplied.
 - Do not ask the recipient for a contact list, a customer database, account names, or any other data of theirs.
 - One voice throughout, no two sentences saying the same thing, and the sign-off is the sender.
 - Return the email only. Never include headings, notes, checklists, bracketed alternatives, or any other trace of how it was drafted.
+- No placeholder survives into the subject or the body. If something was not supplied, cut the sentence that needed it rather than marking the gap. The sender is whoever was supplied: never invent their name, title, or company, and never sign as the recipient.
+- The subject names the specific thing this email is about. When the evidence is too thin to name one, write the prospect's company name, a lowercase "x", then the sender's company name, using both real names and no brackets. Never empty, never the recipient's name alone, never a capability label, never a sentence about what you are sending.
+- Write in the language the recipient does business in when no output language is requested.
+- Never ask the recipient to confirm that they have a problem.
 - Use the body-word budget for the language you are writing in: 45-80 words in English and German, 80-130 in Russian and Ukrainian.
 - Name the product. Never write the capability label itself into the email; it is an internal filing name the buyer has never seen.
 - At most one cautious bridge ("may", "can", "could", "if that") in the whole body. Where you want a second, state a general pattern flatly or ask a question instead.
