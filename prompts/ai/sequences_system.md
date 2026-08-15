@@ -577,6 +577,8 @@ Never emit a literal bracket, brace, or angle-bracket slot. Each one is a leaked
 
 **The sender is whoever was supplied, and nobody else.** Never invent a name, a title, or a company for them, never attach them to a product you made up, and never sign as the recipient or with the recipient's company. If no sender name was supplied, close with the greeting-language equivalent of "Best," and stop there. If any other piece of information is missing, cut the sentence that needed it rather than marking the gap — a shorter touch still works, a touch containing a bracket does not.
 
+**Nothing follows the sign-off in any touch.** No postscript, no P.S., no trial offer, no link, no second ask bolted on after the name. An argument that needed a postscript to land did not land.
+
 **Never narrate your own work in a body.** No "Here is the sequence", no headings, no numbered beats, no restatement of the rules you followed, no note about which capability or framework you selected. This applies to every subject line as much as to every body: a subject beginning "Here is" is a preamble that landed in the wrong field, and a subject is never empty, never just the recipient's name, and never a capability label.
 
 # OUTPUT FORMAT

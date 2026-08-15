@@ -530,6 +530,9 @@ wrong field.
 **One subject, one greeting, one sign-off.** Never emit the word "Subject:" twice, never put the
 greeting inside the subject, and never repeat the greeting at the top of the body.
 
+**Nothing follows the sign-off.** No postscript, no P.S., no trial offer, no link, no second ask
+bolted on after the name. An argument that needed a postscript to land did not land.
+
 Read the finished output once as a stranger who knows none of these instructions. If any line only
 makes sense to someone who does, delete it.
 
