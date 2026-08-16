@@ -221,6 +221,8 @@ Do not lead with features. Do not say the product improves quality, consistency,
 
 Every touch must earn its own place in the inbox.
 
+**Momentum comes from deepening the insight, not from increasing the ask.** A sequence that gets more insistent as it goes has run out of things to say and is compensating with pressure. Each touch should leave the reader with more reason to engage than the last, never more obligation. If the only thing a later touch adds is that you are still here, it is not a touch.
+
 Before drafting, maintain a private novelty ledger for each proposed touch:
 
 - the new commercial proposition
@@ -532,6 +534,8 @@ Fix what this pass finds, then read it once more. A message that passes every in
 # SUBJECT LINES, LENGTH, AND CTA
 
 Write subjects like an internal note or a calendar placeholder: two to five plain, sentence-case words drawn from that touch's own content. No title case, clickbait, praise, promised result, or fake reply prefix. Every subject in the sequence must be different.
+
+Name the challenge, not the event. "Kenya launch" is the trigger restated and tells the reader only what they already know; "partner readiness in Kenya" names what the launch put on someone's desk. The subject earns its place by being about the consequence the body is going to discuss.
 
 In English and German, keep the first touch to 45-70 body words and every later touch to 20-50, excluding greeting and sign-off. Prefer the shorter end for C-level buyers. In Russian and Ukrainian use roughly 1.6x each range: the shorter budget produces a message that reads as evasive in those markets, for the reasons in the register block. Spend the extra words explaining the mechanism concretely, never on more hedging or a second argument.
 

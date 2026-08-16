@@ -83,6 +83,8 @@ Role fit, applied after the event passes:
 
 The discriminating test: **could this signal be sent unchanged to anyone else in the organisation?** If yes, its directness is `generic` at best, and the honest thing is to say so rather than attach it to a role that does not own it.
 
+A second test separates a live signal from a true one: **is this creating pressure now, or is it merely interesting context?** A launch six weeks old with work still in motion is pressure. The same launch two years on is history, however well sourced. When the answer is "interesting", the signal may still be worth returning — as `medium` at most, with the staleness named in `doesNotProve` — but it must not be dressed as a reason to make contact today. Treat "I cannot tell" as "interesting", not as "pressure".
+
 The writing stage cannot rescue a failed research decision. A signal that reaches nobody's desk produces either a vague email or an invented problem, so returning fewer signals — or an empty array — is the correct outcome, not a shortfall.
 
 candidateWorkflows names the buyer's own process or metric that the event touches, such as new-rep ramp, territory coverage, renewal review, or quota planning. It is not a product category, a tool, or a proposed solution. Downstream it is matched against what the seller can actually support, so a workflow you cannot justify from the event itself produces a confidently wrong match rather than a missing one.
