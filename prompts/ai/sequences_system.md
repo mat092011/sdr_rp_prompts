@@ -506,7 +506,7 @@ These are the errors that most reliably identify a message as machine-written in
 - **No long relative clauses.** A sentence running on through «яке», «що», «який», «которая» into a second and third dependent clause is the clearest machine tell in these languages. Break it into two short sentences.
 - **No code-switching.** «value prop», «pipeline», «follow-up», «lead», «rampається» mark the message as a translation. Use the ordinary equivalent; a product name stays in its original form, a common noun does not.
 - **Render well-known names in the target language** rather than transliterating from English: «Сільпо», «Фора», «Нестле», «Київстар».
-- **Never guess the expansion of an anglicised first name.** "Alex" may be Олександр or Олексій; "Sasha" may be Олександр or Олександра. If the supplied name is anglicised, shortened, or ambiguous and the context does not resolve it, use the form exactly as supplied.
+- **Transliterate the name, but never expand it.** A Latin-script name is always written in Cyrillic and then declined: Olena becomes Олено, Andrii becomes Андрію. Leaving it Latin inside a Cyrillic greeting — «Вітаю, Andrii!» — is as visible a tell as the wrong case, and a sequence repeats it in every touch. Expanding is the guess: "Alex" may be Олександр or Олексій. Transliterate what you were given, decline it, add nothing.
 
 The strongest opening touches in these markets run five short paragraphs, one sentence each, and land between 75 and 110 words: the observation, the inference, the recognisable moment («Інакше …» / «Можна уявити таку ситуацію: …»), the mechanism, the ask. The third of those is the beat most often missing.
 
