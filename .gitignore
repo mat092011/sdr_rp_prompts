@@ -11,3 +11,9 @@ contract/
 
 # macOS Finder metadata. Committed accidentally on 2026-08-17.
 .DS_Store
+
+# Eval run artefacts. promptfoo is pulled per run at a pinned version (see evals/README.md);
+# nothing here is a committed dependency.
+evals/node_modules/
+evals/results*.json
+evals/.promptfoo/

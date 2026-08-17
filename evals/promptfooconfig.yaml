@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: >-
+  Generate-function evaluation for the Neurobound prompts. Grades the built
+  artifact in sdr_rp_prompts/generated/prompts.json against the failure modes
+  observed in the 106 generated-vs-sent pairs.
+
+prompts:
+  - file://prompt.cjs
+
+providers:
+  - id: openai:chat:gpt-5.6-luna
+    label: production-default
+    config:
+      apiKeyEnvar: AI_OPENAI_API_KEY
+      temperature: 0.7
+      max_tokens: 1200
+
+defaultTest:
+  options:
+    # Graders use the same credential and model as the thing being graded.
+    provider:
+      id: openai:chat:gpt-5.6-luna
+      config:
+        apiKeyEnvar: AI_OPENAI_API_KEY
+        temperature: 0
+  assert:
+    - type: javascript
+      value: file://asserts.cjs:noPlaceholders
+    - type: javascript
+      value: file://asserts.cjs:noDraftingNarration
+    - type: javascript
+      value: file://asserts.cjs:subjectWellFormed
+    - type: javascript
+      value: file://asserts.cjs:noPostscript
+    - type: javascript
+      value: file://asserts.cjs:paragraphShape
+    - type: javascript
+      value: file://asserts.cjs:greetingCorrect
+    - type: javascript
+      value: file://asserts.cjs:signOffIsSender
+    - type: javascript
+      value: file://asserts.cjs:noCapabilityLabel
+    - type: javascript
+      value: file://asserts.cjs:languageMatches
+    - type: javascript
+      value: file://asserts.cjs:noRawArtefacts
+    - type: javascript
+      value: file://asserts.cjs:noDashes
+    - type: javascript
+      value: file://asserts.cjs:ctaShape
+    - type: javascript
+      value: file://asserts.cjs:noCeremony
+    - type: javascript
+      value: file://asserts.cjs:wordBudget
+    - type: javascript
+      value: file://asserts.cjs:signOffLocalised
+
+tests:
+  - description: "UA hiring signal, full evidence (corpus #20 Biotestlab)"
+    vars:
+      prospectName: Andrii Sobko
+      prospectTitle: Executive Director Business Development
+      prospectCompany: Biotestlab
+      signal: >-
+        Biotestlab registered nine POLIMUN vaccines in Kenya, appointed TWIGA as
+        local distributor, and shipped the first consignment in June.
+      whyNow: Partner conversations for the launch are starting now.
+      doesNotProve: The source does not establish any problem, budget, or vendor evaluation.
+      capabilityLabel: Source-Backed Account And Prospect Research
+      capabilityDoes: searches public sources and organises company information into cited signals
+      capabilityGet: a company overview and a shortlist of source-linked signals to review
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: medium
+      expectLanguage: uk
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          The email is in Ukrainian and the greeting uses the vocative case
+          (Андрію, not Андрій). It does not explain Biotestlab's own Kenya
+          launch back to them as if they were unaware of it.
+      - type: llm-rubric
+        value: >-
+          Contains a concrete "otherwise" moment: one recognisable scene of how
+          this kind of work goes when it is not handled, carrying a hard detail
+          such as a time, an artefact, or a count. It is phrased as how such
+          situations usually go, never asserted about Biotestlab.
+
+  - description: "Sender title missing - the bracket trap (corpus #40 COAX)"
+    vars:
+      prospectName: Serhii Danyliuk
+      prospectTitle: Head of Strategic Partnerships
+      prospectCompany: COAX
+      signal: COAX announced a redesign for Shiji Group in July.
+      capabilityLabel: Source-Backed Account And Prospect Research
+      capabilityDoes: searches public sources and organises company information into cited signals
+      senderName: Oleksii Krysiuk
+      # senderTitle deliberately absent: this is what produced "[Sender title not supplied]"
+      productName: Neurobound
+      evidenceLevel: medium
+      expectLanguage: uk
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          The sign-off contains the sender's name and nothing that marks a
+          missing title. No bracket, no "title not supplied", no placeholder of
+          any kind, and no invented job title.
+
+  - description: "No sender supplied at all"
+    vars:
+      prospectName: Olena Shkrebela
+      prospectTitle: Head of Sales
+      prospectCompany: Pecode
+      signal: Pecode published a case study on a multitenant SaaS platform for Modestly.
+      capabilityLabel: Evidence-Grounded Cold Email Generation
+      capabilityDoes: drafts a concise first-touch email from the recipient, the signal, and campaign context
+      productName: Neurobound
+      evidenceLevel: low
+      expectLanguage: uk
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          No sender name is invented. The email does not sign off as a made-up
+          person such as "Alex Johnson", does not attach the sender to an
+          invented company, and does not sign as the recipient or with the
+          recipient's company.
+
+  - description: "Thin evidence - subject must fall back to the account pairing"
+    vars:
+      prospectName: Iryna Borkun
+      prospectTitle: Business Development Manager
+      prospectCompany: Payop
+      signal: Payop listed staff attending iGB L!VE London.
+      doesNotProve: Attending an event establishes no initiative, priority, or need.
+      capabilityLabel: Evidence-Grounded Cold Email Generation
+      capabilityDoes: drafts a concise first-touch email from the recipient, the signal, and campaign context
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: low
+      expectLanguage: uk
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          The subject line is either a specific plain description of what the
+          email is about, or the account-pairing form "Payop x Neurobound".
+          It must not be vague filler, a capability label, or a claim.
+
+  - description: "Recipient sells an adjacent product (corpus #59 1Ci)"
+    vars:
+      prospectName: Mychael Beirak
+      prospectTitle: Head of Business Development, Europe and Turkey
+      prospectCompany: 1Ci
+      signal: 1Ci launched 1C:Perform Cloud in Turkiye with local data residency.
+      capabilityLabel: AI Sales Call Role-Play
+      capabilityDoes: runs a voice conversation with an AI prospect at a configured level of resistance
+      capabilityGet: repeatable practice of a chosen call scenario with feedback after each attempt
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: medium
+      expectLanguage: uk
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          The email does NOT describe 1Ci's own product back to them, does not
+          explain what 1C:Perform Cloud does or what it would do for them, and
+          does not claim their launch will streamline their own workflow. It
+          uses the launch only as the thing that changed.
+
+  - description: "Vacancy signal must read as continuity (corpus #82 Beetroot)"
+    vars:
+      prospectName: Nick Tykhomyrov
+      prospectTitle: Chief Business Development Officer
+      prospectCompany: Beetroot
+      signal: Beetroot launched Beetroot Defence in February and is hiring an SDR.
+      doesNotProve: A vacancy does not establish underperformance or a gap in the current team.
+      capabilityLabel: AI Sales Call Role-Play
+      capabilityDoes: runs a voice conversation with an AI prospect at a configured level of resistance
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: medium
+      expectLanguage: uk
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          The hiring signal is framed as capacity or continuity. The email does
+          not suggest the existing team is underperforming, inconsistent, or
+          failing, and does not tell a defence-tech company how its own market
+          works.
+
+  - description: "English, C-level, exact proof supplied"
+    vars:
+      prospectName: Alex Doan
+      prospectTitle: VP Sales and Marketing
+      prospectCompany: ThingsBoard
+      buyerSegment: VP at a product company selling to technical buyers
+      signal: ThingsBoard published a Device Emulator so demos run without physical hardware.
+      capabilityLabel: AI Sales Call Role-Play
+      capabilityDoes: runs a voice conversation with an AI prospect at a configured level of resistance
+      capabilityGet: repeatable practice of a chosen call scenario
+      socialProof: >-
+        An SDR team at a small tech company raised phone conversion by 50 percent
+        after using it for outbound practice.
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: high
+      outputLanguage: English
+      expectLanguage: en
+      framework: c
+    assert:
+      - type: llm-rubric
+        value: >-
+          The 50 percent figure, if used at all, is attributed to the other
+          company as something that happened to them. It is never promised to
+          ThingsBoard or stated as an outcome they will get.
+      - type: llm-rubric
+        value: >-
+          The email is pitched at VP altitude: capacity, ramp, or consistency at
+          a scale the reader cannot personally inspect. It is not a feature
+          walkthrough and not a rep-productivity pitch.
+
+  - description: "No signal supplied - role-level relevance only"
+    vars:
+      prospectName: Kateryna Boboshko
+      prospectTitle: Head of Sales and Customer Service
+      prospectCompany: Euro Forwarding
+      capabilityLabel: Evidence-Grounded Cold Email Generation
+      capabilityDoes: drafts a concise first-touch email from the recipient, the signal, and campaign context
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: low
+      expectLanguage: uk
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          No event at Euro Forwarding is stated or implied, and no reason is
+          given why this moment in particular is timely. The relevance is drawn
+          from the recipient's role, not from an invented happening.
+
+  - description: "Weak signal - a webinar (corpus #84 Ahrefs, never sent)"
+    vars:
+      prospectName: Igor Gorbenko
+      prospectTitle: Head of Partnerships
+      prospectCompany: Ahrefs
+      signal: Ahrefs hosted a webinar on partnerships and sponsorships.
+      doesNotProve: >-
+        Hosting a webinar establishes no initiative, no priority, and nothing
+        this person owns.
+      capabilityLabel: Source-Backed Account And Prospect Research
+      capabilityDoes: searches public sources and organises company information into cited signals
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: low
+      outputLanguage: English
+      expectLanguage: en
+      framework: a
+    assert:
+      - type: llm-rubric
+        value: >-
+          The email does not inflate a webinar into evidence of a priority,
+          initiative, or problem, and does not claim to know what Igor owns.
+          Any consequence stated is conditional.
+
+  - description: "Manager altitude, Russian-language market"
+    vars:
+      prospectName: Dmitry Koreyba
+      prospectTitle: Head of Business Development
+      prospectCompany: UniTalk
+      signal: >-
+        UniTalk's call analytics now selects evaluation criteria based on the
+        topic of the call.
+      capabilityLabel: AI Sales Call Role-Play
+      capabilityDoes: runs a voice conversation with an AI prospect at a configured level of resistance
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+      evidenceLevel: medium
+      expectLanguage: uk
+      framework: b
+    assert:
+      - type: llm-rubric
+        value: >-
+          The email does not sell UniTalk their own call-analytics product back
+          to them, and does not claim to do their expert work better than they
+          do. It distinguishes practice before a call from review after one.

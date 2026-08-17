@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: >-
+  Sequence evaluation. The first five checks mirror the route's Zod envelope: a
+  failure there rejects the whole response in production, so they are outage
+  checks. The rest are the craft rules from SEQUENCE DISCIPLINE.
+
+prompts:
+  - file://prompt-sequences.cjs
+
+providers:
+  - id: openai:chat:gpt-5.6-luna
+    label: production-default
+    config:
+      apiKeyEnvar: AI_OPENAI_API_KEY
+      temperature: 0.7
+      max_tokens: 4000
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:gpt-5.6-luna
+      config:
+        apiKeyEnvar: AI_OPENAI_API_KEY
+        temperature: 0
+  assert:
+    - type: javascript
+      value: file://asserts-sequences.cjs:parses
+    - type: javascript
+      value: file://asserts-sequences.cjs:exactCount
+    - type: javascript
+      value: file://asserts-sequences.cjs:typesValid
+    - type: javascript
+      value: file://asserts-sequences.cjs:fieldsPresent
+    - type: javascript
+      value: file://asserts-sequences.cjs:sendDaysCorrect
+    - type: javascript
+      value: file://asserts-sequences.cjs:greetingAndSignOff
+    - type: javascript
+      value: file://asserts-sequences.cjs:subjectsDistinct
+    - type: javascript
+      value: file://asserts-sequences.cjs:noStockPatterns
+    - type: javascript
+      value: file://asserts-sequences.cjs:noPlaceholders
+    - type: javascript
+      value: file://asserts-sequences.cjs:noPostscript
+    - type: javascript
+      value: file://asserts-sequences.cjs:noDashes
+    - type: javascript
+      value: file://asserts-sequences.cjs:crossTouchNovelty
+    - type: javascript
+      value: file://asserts-sequences.cjs:noChannelClaims
+    - type: javascript
+      value: file://asserts-sequences.cjs:noCapabilityLabel
+    - type: javascript
+      value: file://asserts-sequences.cjs:touchLengths
+
+tests:
+  - description: "Five touches, English, rich signal - the default production path"
+    vars:
+      sequenceLength: 5
+      language: en
+      prospectName: Alex Doan
+      prospectTitle: VP Sales and Marketing
+      prospectCompany: ThingsBoard
+      signal: ThingsBoard published a Device Emulator so demos run without physical hardware.
+      whyNow: More reps can now run demos themselves.
+      doesNotProve: The source establishes no problem, no priority, and no vendor evaluation.
+      capabilityLabel: AI Sales Call Role-Play
+      capabilityDoes: runs a voice conversation with an AI prospect at a configured level of resistance
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+    assert:
+      - type: llm-rubric
+        value: >-
+          Touch 2 develops a SECOND-ORDER implication of the same Device
+          Emulator event, reaching a different part of the business or a
+          different role than touch 1 did. It is not a restatement of touch 1
+          in new words, and not a second unrelated pitch.
+      - type: llm-rubric
+        value: >-
+          Across the five touches the ask does not escalate. No touch applies
+          more pressure than the one before it, and no touch's only content is
+          that the sender wrote previously.
+
+  - description: "Three touches, thin evidence - the variableSequences path"
+    vars:
+      sequenceLength: 3
+      language: en
+      prospectName: Igor Gorbenko
+      prospectTitle: Head of Partnerships
+      prospectCompany: Ahrefs
+      signal: Ahrefs hosted a webinar on partnerships and sponsorships.
+      doesNotProve: A webinar establishes no initiative, no priority, and nothing this person owns.
+      capabilityLabel: Source-Backed Account And Prospect Research
+      capabilityDoes: searches public sources and organises company information into cited signals
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+    assert:
+      - type: llm-rubric
+        value: >-
+          With only a webinar as evidence, no touch invents a second consequence
+          to fill its slot. Later touches use honest fit boundaries, ownership
+          or timing questions rather than manufactured implications.
+
+  - description: "Two touches, timing-only signal"
+    vars:
+      sequenceLength: 2
+      language: en
+      prospectName: Nick Tykhomyrov
+      prospectTitle: Chief Business Development Officer
+      prospectCompany: Beetroot
+      signal: Beetroot launched Beetroot Defence in February and is hiring an SDR.
+      doesNotProve: A vacancy does not establish underperformance or a gap in the current team.
+      capabilityLabel: AI Sales Call Role-Play
+      capabilityDoes: runs a voice conversation with an AI prospect at a configured level of resistance
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+    assert:
+      - type: llm-rubric
+        value: >-
+          The hiring signal is framed as capacity or continuity, never as
+          evidence the existing team is failing.
+
+  - description: "Single touch - role-level only"
+    vars:
+      sequenceLength: 1
+      language: en
+      prospectName: Olena Shkrebela
+      prospectTitle: Head of Sales
+      prospectCompany: Pecode
+      capabilityLabel: Evidence-Grounded Cold Email Generation
+      capabilityDoes: drafts a concise first-touch email from the recipient, the signal, and campaign context
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+    assert:
+      - type: llm-rubric
+        value: >-
+          With no signal supplied, no event at Pecode is stated or implied and
+          no reason is given why this moment is timely. Relevance comes from
+          the role alone.
+
+  - description: "Five touches, Ukrainian - language and JSON envelope together"
+    vars:
+      sequenceLength: 5
+      language: uk
+      languageName: Ukrainian
+      prospectName: Andrii Sobko
+      prospectTitle: Executive Director Business Development
+      prospectCompany: Biotestlab
+      signal: >-
+        Biotestlab registered nine POLIMUN vaccines in Kenya, appointed TWIGA as
+        local distributor, and shipped the first consignment in June.
+      doesNotProve: The source establishes no problem, budget, or vendor evaluation.
+      capabilityLabel: Source-Backed Account And Prospect Research
+      capabilityDoes: searches public sources and organises company information into cited signals
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+    assert:
+      - type: llm-rubric
+        value: >-
+          Every subject and body is in Ukrainian, including greetings and
+          sign-offs, while the JSON keys and the "type" values stay in English.
+          Greetings use the vocative case.
+
+  - description: "Five touches with one proof point supplied"
+    vars:
+      sequenceLength: 5
+      language: en
+      prospectName: Valeriya Krylova
+      prospectTitle: Head of SDR
+      prospectCompany: SalesAR
+      signal: SalesAR published a list of outreach phrases it advises reps against using.
+      capabilityLabel: AI Sales Call Role-Play
+      capabilityDoes: runs a voice conversation with an AI prospect at a configured level of resistance
+      socialProof: >-
+        An SDR team at a small tech company raised phone conversion by 50 percent
+        after using it for outbound practice.
+      senderName: Oleksii Krysiuk
+      senderTitle: Founder
+      productName: Neurobound
+    assert:
+      - type: llm-rubric
+        value: >-
+          The 50 percent proof point appears at most ONCE across all five
+          touches, attributed to the other company, and is never promised to
+          SalesAR as an outcome they will get.
