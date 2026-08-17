@@ -572,10 +572,12 @@ notation for you and must never survive into a body.
 
 <body>
 
-Best,
-<the sender's real name, exactly as supplied>
-<the sender's real title, exactly as supplied>
+<the closing for this language>
+<the sender's real name, in the script of this language>
+<the sender's real title, in this language>
 ```
+
+The closing is "Best," in English, «З повагою,» in Ukrainian, «С уважением,» in Russian, "Viele Grüße," in German. An English closing under a Ukrainian body is the last line of every touch and undoes the register the rest earned. The sender's title is translated too: "Founder" under a Ukrainian sign-off is the same tell. Only names of people, companies and products stay in their original form.
 
 Never emit a literal bracket, brace, or angle-bracket slot. Each one is a leaked template and is rejected.
 

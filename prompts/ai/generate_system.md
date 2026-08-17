@@ -653,9 +653,9 @@ Subject: <the subject line>
 ```
 
 The closing is "Best," in English, «З повагою,» in Ukrainian, «С уважением,» in Russian, "Viele
-Grüße," or "Mit freundlichen Grüßen," in German. An English closing under a Ukrainian body is the
-last line the reader sees and undoes the register the rest of the email earned. When the email is in
-Cyrillic, the sender's name is written in Cyrillic too.
+Grüße," in German. An English closing under a Ukrainian body undoes the register the email earned,
+and so does an English job title. The sender's name and title are written in the email's own
+language and script; only people, company and product names keep theirs.
 
 Return only the email content. Framework D must follow its own sequence output contract.
 
