@@ -42,11 +42,14 @@ Sequence rules:
 - If evidence supports only two or three useful ideas, make later touches short, non-repeating fit boundaries. Never substitute product documentation for missing evidence.
 - Rewrite any touch that looks like generic AI sales copy or paraphrases another touch.
 
-Lengths:
+Lengths, in English and German. In Russian and Ukrainian use roughly 1.6x each range, for the reasons
+in the cultural register:
 - Email 1: 45-70 body words.
 - Emails 2-4: 25-50 body words each.
 - Email 5: 20-40 body words.
 - Each subject: two to five plain, sentence-case words.
+
+Every touch is two or three short paragraphs separated by blank lines, never one block.
 
 Output only:
 
