@@ -169,9 +169,8 @@ For a fast local loop, point the gateway at this checkout instead of deploying:
 - Never hand-edit `generated/prompts.json` — run `bun run build`. `contract/` is gitignored; a file
   there is a local export and is never the source of truth.
 - Never commit `tenant-prompt-archive-*.json` — customer data, and `.gitignore`d for that reason.
-- `sequences_system` and `sequences_user_template` are **no longer dead**. `sdr_rp`'s
-  `routes/ai/sequences.ts` stopped building its prompt in code and reads both at request time, so
-  their text governs runtime. Two consequences the gate cannot catch:
+- `sequences_system` and `sequences_user_template` are read at request time by `sdr_rp`'s
+  `routes/ai/sequences.ts`, so their text governs runtime. Two consequences the gate cannot catch:
   - **Their output is parsed, not read.** The route validates against a Zod envelope
     (`{ sequence: [{ email, sendDay, type, subject, body }] }`) with a fixed five-value `type` enum,
     and rejects the whole response otherwise. Changing the output contract in these two files
