@@ -1,9 +1,9 @@
 /**
- * The gate. Every push runs this; nothing reaches staging or prod without it passing.
+ * Validate the prompt sources against a gateway contract.
  *
  * The contract is fetched **live** from the environment this run targets:
  *
- *   CONTRACT_URL   default https://api-staging.neurobound.tech/prompt-contract
+ *   CONTRACT_URL   default http://localhost:3001/prompt-contract
  *   CONTRACT_FILE  a local export, for working offline or against an unreleased contract
  *                  (sdr_rp: bun gateway/scripts/export-prompt-contract.ts /tmp/contract.json)
  *
@@ -43,7 +43,7 @@ interface Contract {
 
 /** The payload shape this gate understands. A gateway serving anything else fails loudly. */
 const SUPPORTED_CONTRACT_VERSION = 1;
-const DEFAULT_CONTRACT_URL = 'https://api-staging.neurobound.tech/prompt-contract';
+const DEFAULT_CONTRACT_URL = 'http://localhost:3001/prompt-contract';
 
 async function loadContract(): Promise<Contract> {
   const file = process.env.CONTRACT_FILE;

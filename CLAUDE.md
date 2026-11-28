@@ -23,7 +23,7 @@ including failures.
 
 The source of truth for every AI prompt in the Neurobound sales platform (`sdr_rp`). Prompts used to
 live only as rows in the production database, with no history and no validation — this repo replaced
-that. Prompts here **deploy independently of the app**: no app build, no PM2 restart, ~15 seconds.
+that. Each gateway can load a prompt bundle independently of the app build.
 
 There are no per-tenant prompts. Every tenant gets the same text.
 
@@ -36,14 +36,9 @@ bun test test/         # the gate (rules 1-6)
 bun run check          # build + test, what you run before pushing
 ```
 
-The gate needs a contract. By default it fetches staging's live one; override the source when you
-are working against a contract that is not deployed yet:
-
-```bash
-CONTRACT_URL=https://api.neurobound.tech/prompt-contract bun run check   # gate against prod
-CONTRACT_FILE=/tmp/contract.json bun run check                           # gate offline
-# the file comes from: cd ../sdr_rp && bun gateway/scripts/export-prompt-contract.ts /tmp/contract.json
-```
+By default the gate uses the local gateway at `http://localhost:3001/prompt-contract`.
+Set `CONTRACT_URL` to check another gateway or `CONTRACT_FILE` to check an offline export. See
+the [README](README.md#build-and-check) for the export command.
 
 ## Layout
 
@@ -52,8 +47,7 @@ prompts/train/*.md   23 call-simulator prompts  (train_prompts in the old DB)
 prompts/ai/*.md      19 everything-else prompts (ai_prompts in the old DB)
 generated/prompts.json   generated from prompts/ — committed, and is the deployed artifact
 src/index.js             hand-written shim; keep it dependency-free and build-free
-server/deploy-prompts.sh installed on the server as the SSH forced command
-.github/workflows/prompts.yml  the only workflow: gate, deploy, promote
+server/deploy-prompts.sh legacy server-side installation script
 contract/               gitignored; only local offline exports land here
 ```
 
@@ -101,8 +95,7 @@ that will be stale.
 
 ## The gate (7 rules)
 
-Runs on every non-main branch push and before every deploy, against the target's live contract.
-Free, deterministic, no model calls.
+Run `bun run check` before committing prompt edits. The checks are deterministic and make no model calls.
 
 1. Completeness — every contract key has a file, no unknown files, frontmatter matches the contract.
 2. Placeholder bounds — `placeholders ⊆ vars` **and** `requiredVars ⊆ placeholders`.
@@ -119,48 +112,13 @@ The gateway re-runs equivalent checks when it loads an artifact, against the con
 binary was actually compiled with. A prompt that fails is **rejected and the previous one keeps
 serving** — so a bad deploy is a non-event, not an outage.
 
-## Release and deploy
+## Editing and loading prompts
 
-One workflow, `.github/workflows/prompts.yml`:
+1. Edit the Markdown sources on a branch.
+2. Run `bun run check` against the target gateway contract and commit the generated artifact with its sources.
+3. To try the changes, set `PROMPTS_DIR` to the absolute path of this checkout's `generated` directory and restart the gateway. Inspect `promptsVersion`, `promptsSource` and `lastPromptLoad` on its `/health` route.
 
-```
-push a branch      gate only, against staging's contract
-push a tag v*      gate -> deploy to staging -> report whether prod could take it
-workflow_dispatch  gate -> deploy the given tag to staging or prod
-```
-
-**Tags are manual**, and that is the point — a tag can be cut from a *branch*, so prompts needing a
-contract that is still on an app feature branch reach staging without that branch being merged:
-
-```bash
-git tag v2026.08.02-1 && git push origin v2026.08.02-1        # -> staging
-gh workflow run prompts.yml -f tag=v2026.08.02-1 -f env=prod  # -> prod, deliberate
-```
-
-Deploy = stamp `version` + `contractHash`, scp the artifact, contract pre-flight, atomic symlink
-swap, `pm2 sendSignal SIGHUP`, health check asserting `promptsVersion` **and** that the artifact was
-accepted, auto-revert on mismatch. **Rollback** = dispatch an older tag; the last 10 releases stay
-on disk.
-
-Verify what is live: `curl -fsS https://api.neurobound.tech/health` → `promptsVersion`,
-`promptsSource`, `lastPromptLoad`. History: `/srv/prompts/deploy.log` on the server.
-
-## Editing prompts
-
-1. Branch, edit `prompts/**/*.md`, `bun run build`, commit the artifact.
-2. `bun run check` — never push without it; the gate is fast and catches the whole class of
-   "prompt silently broke a feature" bugs.
-3. Push. The gate runs. Tag when it is green; that deploys to staging.
-4. Promote to prod by dispatch once staging looks right — and once prod runs the same contract.
-   The tag-push run tells you whether it does.
-
-**Never run an app deploy and a prompt deploy at the same time.** The pre-flight compares the
-contract the gate validated against with the one the gateway is running at swap time; overlapping
-them is how staging broke on 2026-08-01, with both runs green.
-
-For a fast local loop, point the gateway at this checkout instead of deploying:
-`PROMPTS_DIR=../sdr_rp_prompts/generated bun run dev:gateway`, then `bun run build` and
-`kill -HUP <pid>` after each edit.
+The original GitHub Actions deployment workflow has been retired. Each installation manages its own prompt releases.
 
 ## Rules
 

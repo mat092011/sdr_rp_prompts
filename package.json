@@ -1,5 +1,6 @@
 {
   "name": "@neurobound/prompts",
+  "license": "Apache-2.0",
   "version": "1.0.0",
   "description": "AI prompt text for the Neurobound sales platform. Source of truth; deploys independently of the app.",
   "type": "module",
